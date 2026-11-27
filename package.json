@@ -1,0 +1,112 @@
+{
+  "name": "w3labs-emulator",
+  "version": "1.0.0",
+  "description": "Hub de emulação multissistema com interface Big Picture e navegação por controle.",
+  "main": "electron/main.js",
+  "author": "W3Labs",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n frontend,backend,electron \"npm --prefix frontend run dev\" \"npm run backend:dev\" \"wait-on tcp:127.0.0.1:8765 http-get://127.0.0.1:5173 && cross-env W3LABS_BACKEND_EXTERNAL=1 W3LABS_DEV_MODE=1 electron .\"",
+    "dev:windows": "powershell -ExecutionPolicy Bypass -File scripts/dev.ps1",
+    "dev:linux": "bash scripts/dev.sh",
+    "backend:dev": "node scripts/run-python.js -m uvicorn app.main:app --host 127.0.0.1 --port 8765 --reload",
+    "backend:install": "node scripts/install-backend.js",
+    "backend:build": "node scripts/run-python.js -m PyInstaller --noconfirm --clean w3labs-backend.spec",
+    "start": "npm --prefix frontend run build && electron .",
+    "test": "node scripts/run-python.js -m pytest tests -q",
+    "test:backend": "node scripts/run-python.js -m pytest tests -q",
+    "build": "npm --prefix frontend run build",
+    "package:win": "npm run build && npm run backend:build && electron-builder --win nsis --x64",
+    "package:linux": "npm run build && npm run backend:build && electron-builder --linux AppImage --x64"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "minimatch": "^11.0.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "cross-env": "^10.0.0",
+    "electron": "^45.5.0",
+    "electron-builder": "26.18.0",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "dev.w3labs.emulator",
+    "productName": "W3Labs-Emulator",
+    "artifactName": "W3Labs-Emulator-Setup-${version}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "package.json"
+    ],
+    "extraFiles": [
+      {
+        "from": "README.md",
+        "to": "README.txt"
+      }
+    ],
+    "asar": true,
+    "compression": "maximum",
+    "electronLanguages": [
+      "pt-BR",
+      "en-US"
+    ],
+    "win": {
+      "icon": "frontend/dist/icon.png",
+      "extraResources": [
+        {
+          "from": "backend/dist/w3labs-backend.exe",
+          "to": "backend/w3labs-backend.exe"
+        }
+      ],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "W3Labs-Emulator",
+      "uninstallDisplayName": "W3Labs-Emulator",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    },
+    "linux": {
+      "icon": "frontend/dist/icon.png",
+      "extraResources": [
+        {
+          "from": "backend/dist/w3labs-backend",
+          "to": "backend/w3labs-backend"
+        }
+      ],
+      "category": "Game",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "W3Labs-Emulator-${version}.${ext}"
+    }
+  },
+  "allowScripts": {
+    "electron@45.5.0": true
+  }
+}
