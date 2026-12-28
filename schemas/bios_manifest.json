@@ -1,0 +1,248 @@
+{
+  "systems": [
+    {
+      "accepted_files": [
+        {
+          "auxiliary": false,
+          "canonical_name": "scph5501.bin",
+          "md5": "490f666e1afb15b7362b406ed1cea246",
+          "priority": 1,
+          "region": "NTSC-U",
+          "sha256": "11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef",
+          "size_bytes": 524288
+        },
+        {
+          "auxiliary": false,
+          "canonical_name": "scph5500.bin",
+          "md5": "8dd7d5296a650fac7319bce665a6a53c",
+          "priority": 2,
+          "region": "NTSC-J",
+          "sha256": "9c0421858e217805f4cde18699cfe1a09a3c3737a20d822579938e3d988c0a8f",
+          "size_bytes": 524288
+        }
+      ],
+      "bios_required": true,
+      "display_name": "PlayStation",
+      "hle_fallback_available": true,
+      "hle_warning": "HLE pode reduzir compatibilidade e alterar o boot; importe sua BIOS original (BYOB) para boot completo.",
+      "system_id": "ps1"
+    },
+    {
+      "accepted_files": [
+        {
+          "auxiliary": false,
+          "canonical_name": "SCPH-70012.bin",
+          "md5": null,
+          "priority": 1,
+          "region": null,
+          "sha256": null,
+          "size_bytes": 4194304
+        }
+      ],
+      "bios_required": true,
+      "display_name": "PlayStation 2",
+      "hle_fallback_available": false,
+      "hle_warning": "Sem fallback HLE confiável; importe sua BIOS original (BYOB).",
+      "system_id": "ps2"
+    },
+    {
+      "accepted_files": [
+        {
+          "auxiliary": false,
+          "canonical_name": "gba_bios.bin",
+          "md5": null,
+          "priority": 1,
+          "region": null,
+          "sha256": null,
+          "size_bytes": 16384
+        }
+      ],
+      "bios_required": false,
+      "display_name": "Game Boy Advance",
+      "hle_fallback_available": true,
+      "hle_warning": "BIOS opcional; HLE cobre a maioria dos casos, mas alguns jogos exigem a BIOS original (BYOB).",
+      "system_id": "gba"
+    },
+    {
+      "accepted_files": [
+        {
+          "auxiliary": false,
+          "canonical_name": "sega_101.bin",
+          "md5": null,
+          "priority": 1,
+          "region": null,
+          "sha256": null,
+          "size_bytes": 524288
+        }
+      ],
+      "bios_required": true,
+      "display_name": "Sega Saturn",
+      "hle_fallback_available": false,
+      "hle_warning": "Sem fallback HLE confiável; importe sua BIOS original (BYOB).",
+      "system_id": "saturn"
+    },
+    {
+      "accepted_files": [
+        {
+          "auxiliary": false,
+          "canonical_name": "dc_boot.bin",
+          "md5": null,
+          "priority": 1,
+          "region": null,
+          "sha256": null,
+          "size_bytes": 2097152
+        },
+        {
+          "auxiliary": true,
+          "canonical_name": "dc_flash.bin",
+          "md5": null,
+          "priority": 2,
+          "region": null,
+          "sha256": null,
+          "size_bytes": 131072
+        }
+      ],
+      "bios_required": true,
+      "display_name": "Sega Dreamcast",
+      "hle_fallback_available": true,
+      "hle_warning": "HLE pode reduzir compatibilidade; importe sua BIOS original (BYOB) e o arquivo auxiliar de flash.",
+      "system_id": "dreamcast"
+    },
+    {
+      "accepted_files": [
+        {
+          "auxiliary": false,
+          "canonical_name": "IPL.bin",
+          "md5": null,
+          "priority": 1,
+          "region": null,
+          "sha256": null,
+          "size_bytes": null
+        }
+      ],
+      "bios_required": false,
+      "display_name": "Nintendo GameCube",
+      "hle_fallback_available": true,
+      "hle_warning": "IPL opcional para boot completo; sem ele o boot é direto/HLE.",
+      "system_id": "gamecube"
+    },
+    {
+      "accepted_files": [
+        {
+          "auxiliary": false,
+          "canonical_name": "mcpx_1.0.bin",
+          "md5": "d49c52a4102f6df7bcf8d0617ac475ed",
+          "priority": 1,
+          "region": null,
+          "sha256": null,
+          "size_bytes": null
+        },
+        {
+          "auxiliary": false,
+          "canonical_name": "Complex_4627.bin",
+          "md5": null,
+          "priority": 2,
+          "region": null,
+          "sha256": null,
+          "size_bytes": null
+        }
+      ],
+      "bios_required": true,
+      "display_name": "Xbox",
+      "hle_fallback_available": false,
+      "hle_warning": "Sem fallback HLE confiável; importe seus arquivos originais (BYOB).",
+      "system_id": "xbox"
+    },
+    {
+      "accepted_files": [
+        {
+          "auxiliary": true,
+          "canonical_name": "prod.keys",
+          "md5": null,
+          "priority": 1,
+          "region": null,
+          "sha256": null,
+          "size_bytes": null
+        },
+        {
+          "auxiliary": true,
+          "canonical_name": "title.keys",
+          "md5": null,
+          "priority": 2,
+          "region": null,
+          "sha256": null,
+          "size_bytes": null
+        }
+      ],
+      "bios_required": false,
+      "display_name": "Nintendo Switch",
+      "hle_fallback_available": false,
+      "hle_warning": "Sem BIOS; chaves auxiliares próprias (BYOB) podem ser exigidas pelo core externo. Nunca embutidas nem baixadas pelo app.",
+      "system_id": "switch"
+    },
+    {
+      "accepted_files": [
+        {
+          "auxiliary": false,
+          "canonical_name": "bios7.bin",
+          "md5": null,
+          "priority": 1,
+          "region": null,
+          "sha256": null,
+          "size_bytes": null
+        },
+        {
+          "auxiliary": false,
+          "canonical_name": "bios9.bin",
+          "md5": null,
+          "priority": 2,
+          "region": null,
+          "sha256": null,
+          "size_bytes": null
+        },
+        {
+          "auxiliary": true,
+          "canonical_name": "firmware.bin",
+          "md5": null,
+          "priority": 3,
+          "region": null,
+          "sha256": null,
+          "size_bytes": null
+        }
+      ],
+      "bios_required": false,
+      "display_name": "Nintendo DS",
+      "hle_fallback_available": true,
+      "hle_warning": "BIOS/firmware opcionais conforme o core; HLE cobre a maioria dos casos, alguns recursos exigem os arquivos originais (BYOB).",
+      "system_id": "nds"
+    },
+    {
+      "accepted_files": [],
+      "bios_required": false,
+      "display_name": "PlayStation Portable",
+      "hle_fallback_available": true,
+      "hle_warning": "Sem BIOS exigida; o core externo usa HLE do firmware.",
+      "note": "bios_required=false: nenhum arquivo de BIOS é importado ou validado para este sistema.",
+      "system_id": "psp"
+    },
+    {
+      "accepted_files": [],
+      "bios_required": false,
+      "display_name": "PlayStation 3",
+      "hle_fallback_available": false,
+      "hle_warning": "Sem BIOS neste manifesto; firmware, se exigido, é tratado pelo core externo pesado, fora do app.",
+      "note": "bios_required=false: nenhum arquivo de BIOS é importado ou validado para este sistema.",
+      "system_id": "ps3"
+    },
+    {
+      "accepted_files": [],
+      "bios_required": false,
+      "display_name": "Xbox 360",
+      "hle_fallback_available": false,
+      "hle_warning": "Sem BIOS neste manifesto; qualquer firmware é tratado pelo core externo pesado, fora do app.",
+      "note": "bios_required=false: nenhum arquivo de BIOS é importado ou validado para este sistema.",
+      "system_id": "xbox360"
+    }
+  ],
+  "version": 1
+}

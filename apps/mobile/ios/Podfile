@@ -1,0 +1,8 @@
+platform :ios, '15.1'
+# New Architecture (Fabric/TurboModules) — requires `pod install` with RN 0.76.
+ENV['RCT_NEW_ARCH_ENABLED'] = '1'
+target 'W3EmulAI' do
+  use_frameworks! :linkage => :static
+  # use_react_native! is wired by the RN template when the Xcode project is
+  # generated (`npx react-native init` / codegen); see README.
+end

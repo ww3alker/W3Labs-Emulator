@@ -1,0 +1,8 @@
+<svg viewBox="0 0 240 140" role="img" aria-label="Logo Nintendo DS (badge original W3 Labs)" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="gasset-nds" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c0c8d4"/><stop offset="1" stop-color="#5b6b82"/></linearGradient></defs>
+  <rect width="240" height="140" fill="url(#gasset-nds)"/><rect x="164" y="18" width="58" height="44" rx="8" fill="#000" opacity=".3"/><rect x="170" y="24" width="46" height="32" rx="4" fill="#fff" opacity=".4"/><rect x="164" y="72" width="58" height="44" rx="8" fill="#000" opacity=".3"/><rect x="170" y="78" width="46" height="32" rx="4" fill="#fff" opacity=".28"/>
+  <rect x="0" y="0" width="240" height="140" fill="none" stroke="#ffffff" stroke-opacity=".14"/>
+  <text x="20" y="82" font-family="Segoe UI,Arial,sans-serif" font-size="44" font-weight="900" fill="#ffffff" letter-spacing="1">DS</text>
+  <text x="21" y="106" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#ffffff" opacity=".88">NINTENDO DS</text>
+  <text x="21" y="28" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" opacity=".75" letter-spacing="2">NINTENDO · 2004</text>
+  </svg>

@@ -1,0 +1,254 @@
+{
+  "version": "2.0.0",
+  "systems": [
+    {
+      "system_id": "ps1",
+      "display_name": "PlayStation (PS1)",
+      "bios_required": true,
+      "hle_fallback_available": true,
+      "hle_warning": "HLE pode quebrar compatibilidade, saves e boot de alguns jogos. Prefira a BIOS do seu próprio console.",
+      "accepted_files": [
+        {
+          "canonical_name": "scph5501.bin",
+          "region": "NTSC-U",
+          "size_bytes": 524288,
+          "md5": "490f666e1afb15b7362b406ed1cea246",
+          "sha256": "11052b6499e466bbf0a709b1f9cb6834a9418e66680387912451e971cf8a1fef",
+          "priority": 1
+        },
+        {
+          "canonical_name": "scph5500.bin",
+          "region": "NTSC-J",
+          "size_bytes": 524288,
+          "md5": "8dd7d5296a650fac7319bce665a6a53c",
+          "sha256": "9c0421858e217805f4cde18699cfe1a09a3c3737a20d822579938e3d988c0a8f",
+          "priority": 2
+        },
+        {
+          "canonical_name": "scph5502.bin",
+          "region": "PAL",
+          "size_bytes": 524288,
+          "md5": null,
+          "sha256": null,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "system_id": "ps2",
+      "display_name": "PlayStation 2 (PS2)",
+      "bios_required": true,
+      "hle_fallback_available": false,
+      "hle_warning": "PCSX2 exige a BIOS extraída do seu PS2; sem HLE confiável.",
+      "accepted_files": [
+        {
+          "canonical_name": "SCPH-70012.bin",
+          "region": "NTSC-U",
+          "size_bytes": 4194304,
+          "md5": null,
+          "sha256": null,
+          "priority": 1
+        },
+        {
+          "canonical_name": "SCPH-70000.bin",
+          "region": "NTSC-J",
+          "size_bytes": 4194304,
+          "md5": null,
+          "sha256": null,
+          "priority": 2
+        }
+      ]
+    },
+    {
+      "system_id": "gba",
+      "display_name": "Game Boy Advance",
+      "bios_required": false,
+      "hle_fallback_available": true,
+      "hle_warning": "mGBA funciona sem BIOS; a oficial melhora compatibilidade de poucos títulos.",
+      "accepted_files": [
+        {
+          "canonical_name": "gba_bios.bin",
+          "region": "Universal",
+          "size_bytes": 16384,
+          "md5": null,
+          "sha256": null,
+          "priority": 1
+        }
+      ]
+    },
+    {
+      "system_id": "saturn",
+      "display_name": "Sega Saturn",
+      "bios_required": true,
+      "hle_fallback_available": true,
+      "hle_warning": "Beetle Saturn pode usar HLE, com falhas em alguns jogos.",
+      "accepted_files": [
+        {
+          "canonical_name": "sega_101.bin",
+          "region": "NTSC-J",
+          "size_bytes": 524288,
+          "md5": null,
+          "sha256": null,
+          "priority": 1
+        },
+        {
+          "canonical_name": "mpr-17933.bin",
+          "region": "NTSC-U/PAL",
+          "size_bytes": 524288,
+          "md5": null,
+          "sha256": null,
+          "priority": 2
+        }
+      ]
+    },
+    {
+      "system_id": "dreamcast",
+      "display_name": "Dreamcast",
+      "bios_required": true,
+      "hle_fallback_available": true,
+      "hle_warning": "Flycast tem HLE de boot; flash/BIOS reais melhoram compatibilidade.",
+      "accepted_files": [
+        {
+          "canonical_name": "dc_boot.bin",
+          "region": "Universal",
+          "size_bytes": 2097152,
+          "md5": null,
+          "sha256": null,
+          "priority": 1
+        },
+        {
+          "canonical_name": "dc_flash.bin",
+          "region": "Universal",
+          "size_bytes": 131072,
+          "md5": null,
+          "sha256": null,
+          "priority": 2
+        }
+      ]
+    },
+    {
+      "system_id": "gamecube",
+      "display_name": "GameCube",
+      "bios_required": false,
+      "hle_fallback_available": true,
+      "hle_warning": "Dolphin usa HLE por padrão; IPL.bin é opcional (menu original).",
+      "accepted_files": [
+        {
+          "canonical_name": "IPL.bin",
+          "region": "Universal",
+          "size_bytes": null,
+          "md5": null,
+          "sha256": null,
+          "priority": 1
+        }
+      ]
+    },
+    {
+      "system_id": "xbox",
+      "display_name": "Xbox clássico",
+      "bios_required": true,
+      "hle_fallback_available": false,
+      "hle_warning": "xemu precisa da MCPX ROM e da BIOS do seu Xbox.",
+      "accepted_files": [
+        {
+          "canonical_name": "mcpx_1.0.bin",
+          "region": "Universal",
+          "size_bytes": 512,
+          "md5": "d49c52a4102f6df7bcf8d0617ac475ed",
+          "sha256": null,
+          "priority": 1
+        },
+        {
+          "canonical_name": "Complex_4627.bin",
+          "region": "Universal",
+          "size_bytes": null,
+          "md5": null,
+          "sha256": null,
+          "priority": 2
+        }
+      ]
+    },
+    {
+      "system_id": "switch",
+      "display_name": "Nintendo Switch",
+      "bios_required": false,
+      "hle_fallback_available": false,
+      "hle_warning": "Chaves são auxiliares extraídas do seu console; nunca compartilhe.",
+      "accepted_files": [
+        {
+          "canonical_name": "prod.keys",
+          "region": "Auxiliar",
+          "size_bytes": null,
+          "md5": null,
+          "sha256": null,
+          "priority": 1
+        },
+        {
+          "canonical_name": "title.keys",
+          "region": "Auxiliar",
+          "size_bytes": null,
+          "md5": null,
+          "sha256": null,
+          "priority": 2
+        }
+      ]
+    },
+    {
+      "system_id": "nds",
+      "display_name": "Nintendo DS",
+      "bios_required": false,
+      "hle_fallback_available": true,
+      "hle_warning": "melonDS funciona com HLE; BIOS/firmware reais são opcionais.",
+      "accepted_files": [
+        {
+          "canonical_name": "bios7.bin",
+          "region": "Universal",
+          "size_bytes": 16384,
+          "md5": null,
+          "sha256": null,
+          "priority": 1
+        },
+        {
+          "canonical_name": "bios9.bin",
+          "region": "Universal",
+          "size_bytes": 4096,
+          "md5": null,
+          "sha256": null,
+          "priority": 2
+        },
+        {
+          "canonical_name": "firmware.bin",
+          "region": "Universal",
+          "size_bytes": 262144,
+          "md5": null,
+          "sha256": null,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "system_id": "psp",
+      "display_name": "PSP",
+      "bios_required": false,
+      "hle_fallback_available": true,
+      "hle_warning": "PPSSPP usa HLE; não requer BIOS.",
+      "accepted_files": []
+    },
+    {
+      "system_id": "ps3",
+      "display_name": "PlayStation 3 (PS3)",
+      "bios_required": false,
+      "hle_fallback_available": false,
+      "hle_warning": "Firmware é instalado dentro do RPCS3 a partir do arquivo oficial que você obtém; não é um arquivo de BIOS solto.",
+      "accepted_files": []
+    },
+    {
+      "system_id": "xbox360",
+      "display_name": "Xbox 360",
+      "bios_required": false,
+      "hle_fallback_available": true,
+      "hle_warning": "Xenia não requer BIOS.",
+      "accepted_files": []
+    }
+  ]
+}

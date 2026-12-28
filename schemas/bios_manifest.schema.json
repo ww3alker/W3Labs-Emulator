@@ -1,0 +1,127 @@
+{
+  "$defs": {
+    "acceptedFile": {
+      "additionalProperties": false,
+      "properties": {
+        "auxiliary": {
+          "default": false,
+          "type": "boolean"
+        },
+        "canonical_name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "md5": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "priority": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "region": {
+          "enum": [
+            "NTSC-U",
+            "NTSC-J",
+            "PAL",
+            "ANY",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size_bytes": {
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "canonical_name",
+        "region",
+        "size_bytes",
+        "md5",
+        "sha256",
+        "priority"
+      ],
+      "type": "object"
+    },
+    "system": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_files": {
+          "items": {
+            "$ref": "#/$defs/acceptedFile"
+          },
+          "type": "array"
+        },
+        "bios_required": {
+          "type": "boolean"
+        },
+        "display_name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "hle_fallback_available": {
+          "type": "boolean"
+        },
+        "hle_warning": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "system_id": {
+          "pattern": "^[a-z0-9_]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "system_id",
+        "display_name",
+        "bios_required",
+        "hle_fallback_available",
+        "hle_warning",
+        "accepted_files"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://w3labs.local/schemas/bios_manifest.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Manifesto declarativo de BIOS/firmware aceitos. Contém apenas nomes, tamanhos e hashes de referência — nunca o conteúdo proprietário nem links de download.",
+  "properties": {
+    "systems": {
+      "items": {
+        "$ref": "#/$defs/system"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "version": {
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version",
+    "systems"
+  ],
+  "title": "W3Labs-EmulAI BIOS Manifest (BYOB)",
+  "type": "object"
+}
