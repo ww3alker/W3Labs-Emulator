@@ -7,11 +7,11 @@ executável único e portátil.
 Passos reproduzíveis:
 
 1. Gere o standalone: `python3 apps/desktop-web/make-standalone.py`
-   (produz o HTML com vetores inline).
+   (produz o HTML 3.0.0 com vetores, logos de fabricante e wizard inline).
 2. Gere o ícone: `python3 packaging/make-icon.py` (PNG do logo W3).
 3. Baixe o release oficial do Neutralinojs (binário `neutralino-win_x64.exe`)
    e instale a CLI: `npm install @neutralinojs/neu`.
-4. Monte o staging com `neutralino.config.json` (versão 2.0.0, porta fixa
+4. Monte o staging com `neutralino.config.json` (versão 3.0.0, porta fixa
    54117 para o localStorage persistir), `resources/index.html` (standalone)
    e `resources/icons/appIcon.png`.
 5. `neu build --embed-resources` e confira o sentinel postject `:1` no

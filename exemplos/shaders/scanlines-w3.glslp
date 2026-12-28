@@ -1,0 +1,25 @@
+# W3Labs-EmulAI 3.0.0 - Preset Scanlines (exemplo original W3 Labs)
+# Preset de shader estilo RetroArch (.glslp): 1 passe, arquivo ao lado.
+# So linhas de varredura, sem mascara RGB - o visual mais limpo dos tres.
+# Copie scanlines-w3.glslp + scanlines-w3.glsl para
+# %USERPROFILE%\W3Labs-EmulAI\Shaders\ e selecione no core externo.
+
+shaders = "1"
+shader0 = "scanlines-w3.glsl"
+filter_linear0 = "false"
+wrap_mode0 = "clamp_to_border"
+mipmap_input0 = "false"
+alias0 = ""
+float_framebuffer0 = "false"
+srgb_framebuffer0 = "false"
+scale_type_x0 = "viewport"
+scale_x0 = "1.000000"
+scale_type_y0 = "viewport"
+scale_y0 = "1.000000"
+
+# Parametros (tambem ajustaveis no menu do core):
+#   SCAN_STRENGTH   forca das scanlines        (0.0 - 1.0)
+#   SCAN_BRIGHTNESS compensacao de brilho      (0.5 - 2.0)
+parameters = "SCAN_STRENGTH;SCAN_BRIGHTNESS"
+SCAN_STRENGTH = "0.400000"
+SCAN_BRIGHTNESS = "1.100000"

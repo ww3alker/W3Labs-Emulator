@@ -1,0 +1,73 @@
+{
+  "_sobre": "W3Labs-EmulAI 3.0.0 - exemplo de perfil de controle exportavel (criado pela W3 Labs). Espelha a tela Controles: perfis 1-4 por modelo, luzes, taxa de relatorio, zona morta, gatilhos e remapeamento com camada Shift. Copie, ajuste os valores e importe/cole na configuracao do seu controle.",
+  "app_version": "3.0.0",
+  "format": "w3labs-emulai-controller-profile",
+  "format_version": 1,
+  "is_default": false,
+  "layout": {
+    "lights": {
+      "brightness_percent": 80,
+      "preset": "verde",
+      "speed_percent": 50
+    },
+    "motion": {
+      "gyro_enabled": false,
+      "gyro_sensitivity_percent": 50
+    },
+    "polling_rate_hz": 1000,
+    "remap": {
+      "circle": "circle",
+      "cross": "cross",
+      "dpad_down": "dpad_down",
+      "dpad_left": "dpad_left",
+      "dpad_right": "dpad_right",
+      "dpad_up": "dpad_up",
+      "l1": "l1",
+      "l2": "l2",
+      "r1": "r1",
+      "r2": "r2",
+      "square": "square",
+      "triangle": "triangle"
+    },
+    "shift_layer": {
+      "remap": {
+        "circle": "square",
+        "cross": "triangle",
+        "dpad_down": "dpad_up",
+        "dpad_up": "dpad_down"
+      },
+      "shift_button": "l1"
+    },
+    "sticks": {
+      "left": {
+        "anti_deadzone_percent": 3,
+        "curve": "linear",
+        "deadzone_percent": 8,
+        "invert_x": false,
+        "invert_y": false
+      },
+      "right": {
+        "anti_deadzone_percent": 3,
+        "curve": "linear",
+        "deadzone_percent": 8,
+        "invert_x": false,
+        "invert_y": false
+      }
+    },
+    "triggers": {
+      "left": {
+        "actuation_percent": 5,
+        "curve": "linear"
+      },
+      "right": {
+        "actuation_percent": 5,
+        "curve": "linear"
+      }
+    },
+    "vibration_percent": 70
+  },
+  "model": "dualsense",
+  "name": "Exemplo - Corrida (DualSense)",
+  "profile_slot": 1,
+  "system_id": null
+}

@@ -1,0 +1,28 @@
+# W3Labs-EmulAI 3.0.0 - Preset CRT (exemplo original W3 Labs)
+# Preset de shader estilo RetroArch (.glslp): 1 passe, arquivo ao lado.
+# Como usar: copie crt-w3.glslp + crt-w3.glsl para
+# %USERPROFILE%\W3Labs-EmulAI\Shaders\ e selecione o preset no core
+# externo (ou na tela Saves & States do EmulAI, como referencia).
+# Ideal para consoles de tubo: PlayStation, Saturn, Mega Drive, SNES...
+
+shaders = "1"
+shader0 = "crt-w3.glsl"
+filter_linear0 = "false"
+wrap_mode0 = "clamp_to_border"
+mipmap_input0 = "false"
+alias0 = ""
+float_framebuffer0 = "false"
+srgb_framebuffer0 = "false"
+scale_type_x0 = "viewport"
+scale_x0 = "1.000000"
+scale_type_y0 = "viewport"
+scale_y0 = "1.000000"
+
+# Parametros (tambem ajustaveis no menu do core):
+#   CRT_MASK     mascara RGB do tubo      (0.0 - 1.0)
+#   CRT_SCAN     forca das scanlines      (0.0 - 1.0)
+#   CRT_VIGNETTE vinheta nas bordas       (0.0 - 1.0)
+parameters = "CRT_MASK;CRT_SCAN;CRT_VIGNETTE"
+CRT_MASK = "0.350000"
+CRT_SCAN = "0.300000"
+CRT_VIGNETTE = "0.250000"

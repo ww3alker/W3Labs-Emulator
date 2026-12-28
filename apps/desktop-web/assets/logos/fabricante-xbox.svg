@@ -1,0 +1,5 @@
+<svg viewBox="0 0 480 160" role="img" aria-label="Xbox (badge de texto W3 Labs — logo oficial no arquivo fabricante-*.webp do release)" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="26" width="468" height="108" rx="54" fill="#107c10"/>
+  <circle cx="74" cy="80" r="26" fill="none" stroke="#ffffff" stroke-width="9" opacity=".85"/>
+  <text x="262" y="98" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="46" font-weight="800" fill="#ffffff">Xbox</text>
+</svg>

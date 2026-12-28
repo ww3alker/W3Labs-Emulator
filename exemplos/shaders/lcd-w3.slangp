@@ -1,0 +1,32 @@
+# W3Labs-EmulAI 3.0.0 - Preset LCD (exemplo original W3 Labs)
+# Preset estilo RetroArch em formato .slangp (cores Vulkan/slang).
+# Grade de pixels de portatil (Game Boy, GBA, Nintendo DS...).
+#
+# IMPORTANTE, sem fingimento: o passe que acompanha este exemplo e o
+# lcd-w3.glsl (GLSL). Cores OpenGL usam o preset .glslp; cores Vulkan
+# esperam um passe .slang (SPIR-V) equivalente. Este .slangp mostra a
+# estrutura/valor dos parametros para voce apontar shader0 para o passe
+# .slang do seu core, ou converter o .glsl com as ferramentas do
+# RetroArch (glslang). Para uso imediato em core OpenGL, crie uma copia
+# como lcd-w3.glslp - o conteudo e o mesmo, so muda a extensao do preset.
+# Copie para %USERPROFILE%\W3Labs-EmulAI\Shaders\.
+
+shaders = "1"
+shader0 = "lcd-w3.glsl"
+filter_linear0 = "false"
+wrap_mode0 = "clamp_to_border"
+mipmap_input0 = "false"
+alias0 = ""
+float_framebuffer0 = "false"
+srgb_framebuffer0 = "false"
+scale_type_x0 = "viewport"
+scale_x0 = "1.000000"
+scale_type_y0 = "viewport"
+scale_y0 = "1.000000"
+
+# Parametros (tambem ajustaveis no menu do core):
+#   LCD_GRID     grade entre pixels originais   (0.0 - 1.0)
+#   LCD_SUBPIXEL subpixels verticais RGB        (0.0 - 1.0)
+parameters = "LCD_GRID;LCD_SUBPIXEL"
+LCD_GRID = "0.300000"
+LCD_SUBPIXEL = "0.250000"
