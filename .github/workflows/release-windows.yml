@@ -68,6 +68,7 @@ jobs:
           # Zip do projeto completo (sem node_modules/builds/saidas)
           robocopy . staging-projeto /E /XD node_modules dist-electron release-assets staging-projeto .git __pycache__ .pytest_cache /XF *.pyc | Out-Null
           if ($LASTEXITCODE -ge 8) { throw "robocopy falhou: $LASTEXITCODE" }
+          $global:LASTEXITCODE = 0
           Compress-Archive -Path staging-projeto/* -DestinationPath release-assets/W3Labs-EmulAI-Projeto-Completo.zip -Force
           Remove-Item staging-projeto -Recurse -Force
           # SHA256SUMS.txt de todos os assets (exceto ele mesmo)
@@ -78,6 +79,7 @@ jobs:
           $linhas | Set-Content release-assets/SHA256SUMS.txt -Encoding ascii
           Get-ChildItem release-assets | Format-Table Name, Length
           Get-Content release-assets/SHA256SUMS.txt
+          exit 0
 
       - name: Publicar/atualizar release no GitHub
         shell: pwsh
