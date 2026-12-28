@@ -1,0 +1,155 @@
+{
+  "version": "4.0.0",
+  "files": [
+    {
+      "path": "apps/desktop-web/assets/controllers/dinamicos/dinamico-dualsense.webp",
+      "b64": "assets-base64/apps/desktop-web/assets/controllers/dinamicos/dinamico-dualsense.webp.b64.txt",
+      "bytes": 26806,
+      "sha256": "671093d363319a56f72fb86ab63443cb266f4fd1395d5f06f2576afef61f8ba2"
+    },
+    {
+      "path": "apps/desktop-web/assets/controllers/dinamicos/dinamico-gamesir-laranja.webp",
+      "b64": "assets-base64/apps/desktop-web/assets/controllers/dinamicos/dinamico-gamesir-laranja.webp.b64.txt",
+      "bytes": 38388,
+      "sha256": "d52662f2ac2ba9a124f064b2f5191379eac22f3df923f7e515233d54e208d5f2"
+    },
+    {
+      "path": "apps/desktop-web/assets/controllers/dinamicos/dinamico-xbox-preto.webp",
+      "b64": "assets-base64/apps/desktop-web/assets/controllers/dinamicos/dinamico-xbox-preto.webp.b64.txt",
+      "bytes": 39170,
+      "sha256": "f0cfa7c4035bbb8b250fd8b9e53c1cd9d3c9276492ec80470158690decb126f5"
+    },
+    {
+      "path": "apps/desktop-web/assets/fonts/nokia-pure-headline-aprox-400.woff2",
+      "b64": "assets-base64/apps/desktop-web/assets/fonts/nokia-pure-headline-aprox-400.woff2.b64.txt",
+      "bytes": 17436,
+      "sha256": "20fc8f5517114d8294045f4cc21922e5dc0a756b744fb2323b159be15251b444"
+    },
+    {
+      "path": "apps/desktop-web/assets/fonts/nokia-pure-headline-aprox-600.woff2",
+      "b64": "assets-base64/apps/desktop-web/assets/fonts/nokia-pure-headline-aprox-600.woff2.b64.txt",
+      "bytes": 18264,
+      "sha256": "c54c82fece09141667023bb5ba783b91f0c5f462e300c8637e12043a6d966f53"
+    },
+    {
+      "path": "apps/desktop-web/assets/fonts/nokia-pure-headline-aprox-700.woff2",
+      "b64": "assets-base64/apps/desktop-web/assets/fonts/nokia-pure-headline-aprox-700.woff2.b64.txt",
+      "bytes": 18408,
+      "sha256": "646f137aba2429d7acb2999d01930b2c9b599b82149ea31a41275e033022efed"
+    },
+    {
+      "path": "apps/desktop-web/assets/fonts/nokia-pure-headline-aprox-800.woff2",
+      "b64": "assets-base64/apps/desktop-web/assets/fonts/nokia-pure-headline-aprox-800.woff2.b64.txt",
+      "bytes": 18404,
+      "sha256": "9699cd1db9e3db78a7378e3a031d2f919a29f8256ad6126d4bee650e8046d671"
+    },
+    {
+      "path": "apps/desktop-web/assets/logos/fabricante-nintendo.webp",
+      "b64": "assets-base64/apps/desktop-web/assets/logos/fabricante-nintendo.webp.b64.txt",
+      "bytes": 8414,
+      "sha256": "13ac3ed37ad3b3549c0b3ab90bef7f8bb64309da222d757a84511ba76411f88c"
+    },
+    {
+      "path": "apps/desktop-web/assets/logos/fabricante-playstation.webp",
+      "b64": "assets-base64/apps/desktop-web/assets/logos/fabricante-playstation.webp.b64.txt",
+      "bytes": 3506,
+      "sha256": "1c4fb181ae9ef5aa4b3270d047346c3e038eceb66cb8dcd68413c82e88b2dbad"
+    },
+    {
+      "path": "apps/desktop-web/assets/logos/fabricante-sega.webp",
+      "b64": "assets-base64/apps/desktop-web/assets/logos/fabricante-sega.webp.b64.txt",
+      "bytes": 14282,
+      "sha256": "0603581515c5750bf9a623501d291aedd416d6e4cd79260d4de44061a446a823"
+    },
+    {
+      "path": "apps/desktop-web/assets/logos/fabricante-xbox.webp",
+      "b64": "assets-base64/apps/desktop-web/assets/logos/fabricante-xbox.webp.b64.txt",
+      "bytes": 25150,
+      "sha256": "c70804c8be4a4ea5107d3a08d5db33e81773c6bbd05e3d94720f62a2df12799c"
+    },
+    {
+      "path": "apps/desktop-web/assets/logos/favicon.png",
+      "b64": "assets-base64/apps/desktop-web/assets/logos/favicon.png.b64.txt",
+      "bytes": 3310,
+      "sha256": "eb2145fbc13a1ca63aa67ad90609c5f2896298d5439af812faada51e1c2159ae"
+    },
+    {
+      "path": "apps/desktop-web/assets/logos/w3labs-gaming.png",
+      "b64": "assets-base64/apps/desktop-web/assets/logos/w3labs-gaming.png.b64.txt",
+      "bytes": 24175,
+      "sha256": "4702cb78a9a7a6309c3b07cdee8de90fcc547646abd99976bd6f17ea70c973f1"
+    },
+    {
+      "path": "apps/desktop-web/assets/logos/w3labs-gaming.webp",
+      "b64": "assets-base64/apps/desktop-web/assets/logos/w3labs-gaming.webp.b64.txt",
+      "bytes": 6992,
+      "sha256": "393204c667b72271a1c87ce45731ca306cab714ee610b0e5e62c8464a5db5fe2"
+    },
+    {
+      "path": "apps/electron/assets/icon.ico",
+      "b64": "assets-base64/apps/electron/assets/icon.ico.b64.txt",
+      "bytes": 45530,
+      "sha256": "743e1b097dc6528b6d5d8e5d7bcc7e15e409c07fca6dca9c8770a42f8e0de57b"
+    },
+    {
+      "path": "apps/electron/assets/icon.png",
+      "b64": "assets-base64/apps/electron/assets/icon.png.b64.txt",
+      "bytes": 60351,
+      "sha256": "105d9f86b5f8a94d1d881fd90c1f704e05b3bcb254ee56ff9fab27550a09c7cf"
+    },
+    {
+      "path": "apps/electron/assets/icons/icon-128.png",
+      "b64": "assets-base64/apps/electron/assets/icons/icon-128.png.b64.txt",
+      "bytes": 8751,
+      "sha256": "85592e6394ff34232fa2c785be17157dda49e504d29188a28ac6203dee7ef81b"
+    },
+    {
+      "path": "apps/electron/assets/icons/icon-16.png",
+      "b64": "assets-base64/apps/electron/assets/icons/icon-16.png.b64.txt",
+      "bytes": 511,
+      "sha256": "fd7324c7582ba758015baa54a34f0a225f4c95850459b188a6b06b4f26617915"
+    },
+    {
+      "path": "apps/electron/assets/icons/icon-24.png",
+      "b64": "assets-base64/apps/electron/assets/icons/icon-24.png.b64.txt",
+      "bytes": 853,
+      "sha256": "d4c13d4699fa2c78e30913d4552337f60f88e1edf82e243773c8652bbd1a58ac"
+    },
+    {
+      "path": "apps/electron/assets/icons/icon-256.png",
+      "b64": "assets-base64/apps/electron/assets/icons/icon-256.png.b64.txt",
+      "bytes": 23146,
+      "sha256": "a8600e94189a08ff8b29c16c070eea4fa00648d6d456d7a4a8d4e52a40371aaf"
+    },
+    {
+      "path": "apps/electron/assets/icons/icon-32.png",
+      "b64": "assets-base64/apps/electron/assets/icons/icon-32.png.b64.txt",
+      "bytes": 1299,
+      "sha256": "9a49df411e3938ffba2487a35c8634206f2546fe25b31c32dfaa49c15cce2b98"
+    },
+    {
+      "path": "apps/electron/assets/icons/icon-48.png",
+      "b64": "assets-base64/apps/electron/assets/icons/icon-48.png.b64.txt",
+      "bytes": 2418,
+      "sha256": "790d4f0cb1ef6a191b0f217420257884c421cbef8681d6eb193c46b9ecbf988e"
+    },
+    {
+      "path": "apps/electron/assets/icons/icon-512.png",
+      "b64": "assets-base64/apps/electron/assets/icons/icon-512.png.b64.txt",
+      "bytes": 60351,
+      "sha256": "105d9f86b5f8a94d1d881fd90c1f704e05b3bcb254ee56ff9fab27550a09c7cf"
+    },
+    {
+      "path": "apps/electron/assets/icons/icon-64.png",
+      "b64": "assets-base64/apps/electron/assets/icons/icon-64.png.b64.txt",
+      "bytes": 3310,
+      "sha256": "eb2145fbc13a1ca63aa67ad90609c5f2896298d5439af812faada51e1c2159ae"
+    },
+    {
+      "path": "packaging/W3Labs-EmulAI-inicial.sqlite",
+      "b64": "assets-base64/packaging/W3Labs-EmulAI-inicial.sqlite.b64.txt",
+      "bytes": 86016,
+      "sha256": "989f41929190e8db6ce96323d0b261c63a7903afcfca8be936a6a5c8828ba3b9"
+    }
+  ]
+}

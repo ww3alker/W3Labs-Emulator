@@ -17,6 +17,9 @@ python3 -m venv /tmp/w3-venv && /tmp/w3-venv/bin/pip install -r requirements.txt
 - `GET /api/v1/sync/saves/{game_uid}?slot=0`
 - `POST /api/v1/ai/ocr-translate` — honest local adapter, labelled; no fabricated OCR/translation
 - `POST /api/v1/ai/diagnose` — rule-based, from bios_status/core/fps
+- `POST /api/v1/ai/chat` — proxy UnoRouter (modelo `free-auto`, `stream`
+  opcional em SSE); a chave vem só de `UNOROUTER_API_KEY` no ambiente do
+  servidor (503 com instrução se ausente; veja `../../.env.example`)
 
 ## Tests
 ```bash

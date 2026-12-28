@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# W3Labs-EmulAI 3.0.0 — Compilar o core C++20 (Linux/macOS) — W3 Labs
+# W3Labs-EmulAI 4.0.0 — Compilar o core C++20 (Linux/macOS) — W3 Labs
 # Requer: CMake 3.20+ e compilador C++20 (g++/clang++).
 set -u
 

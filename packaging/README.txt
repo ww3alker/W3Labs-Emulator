@@ -1,35 +1,43 @@
-W3Labs-EmulAI 3.0.0 — Windows 64 bits
-=====================================
+W3Labs-EmulAI 4.0.0 "Electron 3D" — Windows 64 bits
+====================================================
 
 COMO USAR
-1. Extraia este zip em qualquer pasta (ou use o W3Labs-EmulAI.exe solto:
-   e um executavel unico e portatil, nao precisa instalar nada).
-2. De dois cliques em W3Labs-EmulAI.exe.
-3. Na primeira abertura, o assistente de instalacao guia voce por requisitos,
-   pastas, BIOS (opcional), jogos (opcional), controle e tema. Quem ja usa o
-   app nao e bloqueado; o assistente pode ser reaberto em Ajustes.
-4. Biblioteca, registro de BIOS (so hashes/metadados), perfis e configuracoes
-   ficam salvos localmente no seu PC.
+1. Recomendado: de dois cliques em W3Labs-EmulAI-4.0.0-Setup-x64.exe
+   (instalador Electron/NSIS), escolha a pasta e conclua. Cria atalhos na
+   Area de Trabalho e no Menu Iniciar, sem pedir administrador.
+2. Sem instalar: de dois cliques em W3Labs-EmulAI-4.0.0-Portable-x64.exe.
+3. Alternativa: abra W3Labs-EmulAI.html no navegador (offline, sem os
+   dialogos e pastas nativos do Electron).
+4. Na primeira abertura, o assistente de instalacao guia voce por tema,
+   pasta de dados, BIOS (opcional), jogos (opcional) e controle. Pode ser
+   reaberto em Ajustes.
+5. Pastas de dados reais, criadas pelo app:
+   %APPDATA%\W3Labs-EmulAI\data\ (BIOS, ROMs, Saves, States, Shaders,
+   Cheats, Patches, Logs). Menu Arquivo -> Abrir pasta de dados.
+   Desinstalar o programa NAO apaga essas pastas.
 
-NOVIDADES 3.0.0
-- Assistente de instalacao na primeira abertura (7 etapas, Liquid Glass).
-- Logos oficiais de fabricante (Xbox, PlayStation, Nintendo e SEGA) nos
-  filtros por fabricante, cards de BIOS/consoles, assistente e Ajustes.
-  Marcas pertencem aos respectivos fabricantes (so identificacao).
-- Mantem tudo da 2.0.0: interface em Liquid Glass + Material Icons,
-  controles 100% em vetor interativo (8 modelos), gerenciador de BIOS BYOB
-  com validacao por hash/regiao, HLE e diagnostico (nenhuma BIOS/ROM
-  embutida ou linkada), biblioteca, saves/states, memcards, cheats, shaders
-  e EmulAI local no canto inferior direito.
+NOVIDADES 4.0.0 "Electron 3D"
+- Electron substitui o React Native: app desktop oficial (janela propria,
+  menu em pt-BR, instancia unica), instalador NSIS + portable no Windows,
+  AppImage/.deb no Linux. O app mobile foi removido.
+- Controles 3D interativos (girar/zoom, botoes acendendo ao vivo), alem
+  dos desenhos 100% em vetor.
+- Dialogos nativos para importar BIOS/ROMs, hash MD5/SHA-256 local e
+  pastas de dados reais (acima).
+- Mantem tudo da 3.0.0: logos de fabricante (Xbox, PlayStation, Nintendo
+  e SEGA — marcas dos respectivos fabricantes, so identificacao),
+  assistente de instalacao, interface Liquid Glass + Material Icons,
+  gerenciador de BIOS BYOB com validacao por hash/regiao, HLE e
+  diagnostico (nenhuma BIOS/ROM embutida ou linkada), biblioteca,
+  saves/states, memcards, cheats, shaders e EmulAI local.
 
 REQUISITO
-Microsoft Edge WebView2 Runtime — ja vem no Windows 10 e 11 atualizados.
-Se a janela nao abrir em Windows antigo, instale gratuitamente:
-https://developer.microsoft.com/pt-br/microsoft-edge/webview2/
+Nenhum alem do Windows 10/11 64 bits: o Electron embute o Chromium
+(nao precisa mais do Microsoft Edge WebView2 Runtime).
 
 AVISO SMARTSCREEN
-Como o .exe nao tem assinatura digital de empresa certificadora, o Windows
-pode mostrar "O Windows protegeu o seu PC" na primeira abertura.
-Clique em Mais informacoes -> Executar assim mesmo.
+Como o instalador/portable nao tem assinatura digital de empresa
+certificadora, o Windows pode mostrar "O Windows protegeu o seu PC" na
+primeira abertura. Clique em Mais informacoes -> Executar assim mesmo.
 
-W3 Labs · W3Labs-EmulAI V3.0.0
+W3 Labs · W3Labs-EmulAI V4.0.0

@@ -1,6 +1,6 @@
 @echo off
 rem ============================================================
-rem  W3Labs-EmulAI 3.0.0 - Compilar o core C++20 (Windows) - W3 Labs
+rem  W3Labs-EmulAI 4.0.0 - Compilar o core C++20 (Windows) - W3 Labs
 rem  Requer: CMake 3.20+ e compilador C++ (Visual Studio Build Tools).
 rem  ASCII puro de proposito (compatibilidade do cmd.exe).
 rem ============================================================

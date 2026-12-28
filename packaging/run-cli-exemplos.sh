@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# W3Labs-EmulAI 3.0.0 — Exemplos da CLI Python (Linux/macOS) — W3 Labs
+# W3Labs-EmulAI 4.0.0 — Exemplos da CLI Python (Linux/macOS) — W3 Labs
 # Roda, com dados de exemplo/sintéticos (nada proprietário):
 #   1. QA headless (valida o manifesto de BIOS)
 #   2. Auditoria de BIOS na pasta de exemplos (BYOB)

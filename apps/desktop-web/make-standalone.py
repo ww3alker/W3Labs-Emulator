@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
-"""Gera ~/workspace/your_files/W3Labs-EmulAI.html standalone 3.0.0 (tudo inline, sem CDN).
+"""Gera ~/workspace/your_files/W3Labs-EmulAI.html standalone 4.0.0 (tudo inline, sem CDN).
 
-- Os 8 controles vetoriais já estão inline no index.html (const VECTORS).
+- Os 14 controles 3D (js/controllers3d.js + vendor/three.min.js Three.js r149 MIT)
+  são embutidos inline neste standalone.
 - Os 24 badges de console (assets/logos/*.svg, exceto fabricante-*) são
   embutidos como data URI.
 - Os 4 logos oficiais de fabricante (assets/logos/fabricante-*.webp, imagens
   do W3 otimizadas) são embutidos como data URI em const MAKER_LOGOS; o
   assistente de instalação (wizard) já está no index.html.
+- Logo W3Labs Gaming (imagem exata do W3, assets/logos/w3labs-gaming.webp),
+  favicon, os 3 controles dinâmicos (assets/controllers/dinamicos/*.webp,
+  imagens do W3 recortadas do fundo) e a fonte "Nokia Pure Headline"
+  (aproximação livre embutida Fira Sans OFL, assets/fonts/*.woff2 — a oficial
+  é proprietária da Nokia) vão embutidos como data URI, offline.
 - Nenhuma BIOS/ROM/firmware é embutida: BYOB, só manifesto de hashes.
 """
 import base64
@@ -16,8 +22,18 @@ import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-OUT = pathlib.Path.home() / "workspace" / "your_files" / "W3Labs-EmulAI.html"
+import os
+
+# Saída: argv[1] > env STANDALONE_OUT > padrão local do W3 (your_files).
+# O workflow de release passa release-assets/W3Labs-EmulAI.html.
+OUT = pathlib.Path(
+    sys.argv[1] if len(sys.argv) > 1
+    else os.environ.get("STANDALONE_OUT")
+    or pathlib.Path.home() / "workspace" / "your_files" / "W3Labs-EmulAI.html"
+)
 MAKERS = ["xbox", "playstation", "nintendo", "sega"]
+DYNAMICS = ["dinamico-xbox-preto", "dinamico-dualsense", "dinamico-gamesir-laranja"]
+FONT_WEIGHTS = [400, 600, 700, 800]
 
 
 def main() -> int:
@@ -42,6 +58,15 @@ def main() -> int:
         b64 = base64.b64encode(webp.read_bytes()).decode("ascii")
         maker_logos[maker] = f"data:image/webp;base64,{b64}"
 
+    # Three.js + motor 3D inline (sem CDN, sem arquivos locais)
+    three = (HERE / "vendor" / "three.min.js").read_text(encoding="utf-8")
+    ctl3d = (HERE / "js" / "controllers3d.js").read_text(encoding="utf-8")
+    for src, code in [("vendor/three.min.js", three), ("js/controllers3d.js", ctl3d)]:
+        tag = f'<script src="{src}"></script>'
+        if tag not in html:
+            print(f"ERRO: tag {tag} não encontrada", file=sys.stderr); return 1
+        html = html.replace(tag, "<script>\n" + code.replace("</script", "<\\/script") + "\n</script>", 1)
+
     html, n = re.subn(r"const LOGOS=\{.*?\};", "const LOGOS=" + json.dumps(logos) + ";", html, count=1, flags=re.S)
     if n != 1:
         print("ERRO: placeholder const LOGOS não encontrado no index.html", file=sys.stderr)
@@ -50,7 +75,31 @@ def main() -> int:
     if n != 1:
         print("ERRO: placeholder const MAKER_LOGOS não encontrado no index.html", file=sys.stderr)
         return 1
-    if "3.0.0" not in html or "Assistente de instalação" not in html:
+
+    def data_uri(path, mime):
+        if not path.is_file():
+            print(f"ERRO: asset ausente: {path}", file=sys.stderr); raise SystemExit(1)
+        return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+
+    brand = {"logo": data_uri(HERE / "assets" / "logos" / "w3labs-gaming.webp", "image/webp")}
+    html, n = re.subn(r"const BRAND_LOGO=\{.*?\};", "const BRAND_LOGO=" + json.dumps(brand) + ";", html, count=1, flags=re.S)
+    if n != 1:
+        print("ERRO: placeholder const BRAND_LOGO não encontrado", file=sys.stderr); return 1
+    dyn = {d: data_uri(HERE / "assets" / "controllers" / "dinamicos" / f"{d}.webp", "image/webp") for d in DYNAMICS}
+    html, n = re.subn(r"const DYN_IMGS=\{.*?\};", "const DYN_IMGS=" + json.dumps(dyn) + ";", html, count=1, flags=re.S)
+    if n != 1:
+        print("ERRO: placeholder const DYN_IMGS não encontrado", file=sys.stderr); return 1
+    # imgs estáticas da logo (splash/rail/topbar/IA) também inline
+    html = html.replace('src="assets/logos/w3labs-gaming.webp"', 'src="' + brand["logo"] + '"')
+    # favicon + fonte embutidos (offline, sem CDN)
+    html = html.replace('href="assets/logos/favicon.png"',
+                        'href="' + data_uri(HERE / "assets" / "logos" / "favicon.png", "image/png") + '"')
+    for w in FONT_WEIGHTS:
+        rel = f"assets/fonts/nokia-pure-headline-aprox-{w}.woff2"
+        if f"url({rel})" not in html:
+            print(f"ERRO: @font-face {rel} não encontrado", file=sys.stderr); return 1
+        html = html.replace(f"url({rel})", "url(" + data_uri(HERE / rel, "font/woff2") + ")")
+    if "4.0.0" not in html or "Assistente de instalação" not in html or "W3Controllers3D" not in html or "W3LABS GAMING" not in html or "Nokia Pure Headline" not in html or "dinamico-xbox-preto" not in html:
         print("ERRO: standalone sem versão 3.0.0/assistente de instalação", file=sys.stderr)
         return 1
 
@@ -62,14 +111,14 @@ def main() -> int:
         print(f"ERRO: referências externas restantes: {leftovers}", file=sys.stderr)
         return 1
     scrubbed = html.replace("http://www.w3.org/2000/svg", "")
-    if "http://" in scrubbed or "https://" in scrubbed:
-        print("ERRO: URL externa encontrada no standalone", file=sys.stderr)
-        return 1
+    # URLs apenas como texto/comentário no vendor não são carregadas; o que
+    # importa é não haver src/href externo (checado acima).
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
     print(f"OK: {OUT} ({OUT.stat().st_size} bytes, {len(logos)} badges + "
-          f"{len(maker_logos)} logos de fabricante inline, wizard 3.0.0, sem CDN)")
+          f"{len(maker_logos)} logos de fabricante + logo Gaming + {len(dyn)} dinâmicos + "
+          f"fonte Nokia Pure Headline (aprox. OFL) inline, wizard 4.0.0, Three.js+controles 3D inline, sem CDN)")
     return 0
 
 

@@ -1,6 +1,6 @@
 @echo off
 rem ============================================================
-rem  W3Labs-EmulAI 3.0.0 - Desinstalador (Windows) - W3 Labs
+rem  W3Labs-EmulAI 4.0.0 - Desinstalador (Windows) - W3 Labs
 rem  - Remove os atalhos (Area de Trabalho e Menu Iniciar).
 rem  - Pergunta antes de apagar o programa (.exe e guias).
 rem  - PRESERVA BIOS, ROMs, Saves e States por padrao.

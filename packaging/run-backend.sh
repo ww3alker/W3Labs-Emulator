@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# W3Labs-EmulAI 3.0.0 — Backend Python/FastAPI (Linux/macOS) — W3 Labs
+# W3Labs-EmulAI 4.0.0 — Backend Python/FastAPI (Linux/macOS) — W3 Labs
 # Opcional: a interface funciona sem o backend. API local de manifesto/
 # validação de BIOS (só hash), biblioteca, sync de saves e diagnóstico.
 # Requer Python 3.12+. Na PRIMEIRA vez baixa as dependências (internet).

@@ -1,4 +1,4 @@
-// W3Labs-EmulAI 3.0.0 - Shader Scanlines (exemplo original W3 Labs)
+// W3Labs-EmulAI 4.0.0 - Shader Scanlines (exemplo original W3 Labs)
 // Passe unico GLSL estilo RetroArch: apenas linhas de varredura, sem
 // mascara RGB - visual limpo para TVs modernas. Preset: scanlines-w3.glslp.
 

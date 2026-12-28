@@ -1,6 +1,6 @@
 @echo off
 rem ============================================================
-rem  W3Labs-EmulAI 3.0.0 - Backend Python/FastAPI (Windows) - W3 Labs
+rem  W3Labs-EmulAI 4.0.0 - Backend Python/FastAPI (Windows) - W3 Labs
 rem  Opcional: a interface funciona sem o backend. Ele oferece a API
 rem  local (manifesto/validacao de BIOS so por hash, biblioteca,
 rem  sync de saves, diagnostico). Requer Python 3.12+.

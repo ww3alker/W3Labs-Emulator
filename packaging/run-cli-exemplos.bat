@@ -1,6 +1,6 @@
 @echo off
 rem ============================================================
-rem  W3Labs-EmulAI 3.0.0 - Exemplos da CLI Python (Windows) - W3 Labs
+rem  W3Labs-EmulAI 4.0.0 - Exemplos da CLI Python (Windows) - W3 Labs
 rem  Roda, com dados de exemplo/sinteticos (nada proprietario):
 rem    1. QA headless (valida o manifesto de BIOS)
 rem    2. Auditoria de BIOS na pasta de exemplos (BYOB)

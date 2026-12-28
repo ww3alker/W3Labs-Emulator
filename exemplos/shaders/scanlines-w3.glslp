@@ -1,4 +1,4 @@
-# W3Labs-EmulAI 3.0.0 - Preset Scanlines (exemplo original W3 Labs)
+# W3Labs-EmulAI 4.0.0 - Preset Scanlines (exemplo original W3 Labs)
 # Preset de shader estilo RetroArch (.glslp): 1 passe, arquivo ao lado.
 # So linhas de varredura, sem mascara RGB - o visual mais limpo dos tres.
 # Copie scanlines-w3.glslp + scanlines-w3.glsl para

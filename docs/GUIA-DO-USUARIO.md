@@ -1,4 +1,4 @@
-# W3Labs-EmulAI 3.0.0 "Edição Completa" — Guia do Usuário
+# W3Labs-EmulAI 4.0.0 "Electron 3D" — Guia do Usuário
 
 Guia de todas as telas do W3Labs-EmulAI, o hub de emulação da **W3 Labs**.
 Instalação: veja [`../INSTALACAO.md`](../INSTALACAO.md). Histórico de
@@ -15,15 +15,19 @@ versões: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Visão geral
 
-A interface usa **Liquid Glass** (painéis de vidro translúcidos, animações
-suaves), ícones **Material Design**, tema claro/escuro e funciona **offline**.
+A partir da 4.0.0 o EmulAI é um **app desktop Electron** (Windows/Linux/
+macOS) — o Electron substituiu o app mobile React Native das versões
+anteriores. A interface usa **Liquid Glass** (painéis de vidro translúcidos,
+animações suaves), ícones **Material Design**, tema claro/escuro, **controles
+3D** interativos e funciona **offline**. A mesma interface também abre como
+HTML standalone no navegador (sem os diálogos e pastas nativos do Electron).
 À esquerda fica a navegação principal; no canto inferior direito, o botão
 flutuante da **EmulAI**, a assistente local. As telas são:
 
 1. Biblioteca
 2. BIOS (gerenciador BYOB)
 3. Consoles & Cores
-4. Controles (desenhos 100% em vetor)
+4. Controles (modelos 3D interativos + desenhos 100% em vetor)
 5. Saves & States
 6. Ajustes / Diagnóstico
 7. EmulAI (assistente local)
@@ -33,10 +37,11 @@ flutuante da **EmulAI**, a assistente local. As telas são:
 
 Onde seus jogos ficam organizados.
 
-- **Importar jogos:** botão de importar ou arrastar e soltar os arquivos dos
-  seus dumps (cartucho/disco). O app registra título, sistema, região,
-  tamanho e hashes; o arquivo continua onde você o colocou (recomendado:
-  `%USERPROFILE%\W3Labs-EmulAI\ROMs\`).
+- **Importar jogos:** botão de importar (diálogo nativo do sistema no app
+  Electron; menu **Arquivo → Importar ROMs…**) ou arrastar e soltar os
+  arquivos dos seus dumps (cartucho/disco). O app registra título, sistema,
+  região, tamanho e hashes; o arquivo continua onde você o colocou
+  (recomendado: a pasta `ROMs` das pastas de dados — ver seção Electron).
 - **Busca e filtros:** por título, sistema/console, região e favoritos.
 - **Favoritos e recentes:** estrela para favoritar; a lista de recentes
   mostra o que você abriu por último, com tempo de jogo registrado.
@@ -56,10 +61,13 @@ Onde seus jogos ficam organizados.
 
 A tela mais importante para sistemas que exigem BIOS.
 
-- **Importar:** escolha os arquivos extraídos do **seu** console (ou arraste
-  para a tela). Extensões aceitas incluem `.bin`, `.rom`, `.bios`, `.img`,
-  `.fw` e `.keys` (auxiliares).
-- **Validação por hash:** o app calcula **MD5 + SHA-256 localmente** e
+- **Importar:** escolha os arquivos extraídos do **seu** console pelo
+  diálogo nativo (menu **Arquivo → Importar BIOS…**) ou arraste para a tela.
+  Extensões aceitas incluem `.bin`, `.rom`, `.bios`, `.img`, `.fw` e `.keys`
+  (auxiliares).
+- **Validação por hash:** o app calcula **MD5 + SHA-256 localmente** (no
+  Electron, no processo principal, em streaming — arquivo grande não trava a
+  interface) e
   compara com o manifesto declarativo (`schemas/bios_manifest.json`, 12
   sistemas). Resultado por arquivo:
   - **Verificado** — hash e tamanho conferem (prioridade 1 do manifesto);
@@ -102,9 +110,12 @@ consoles (veja a nota de marcas no fim deste guia).
   sessão (rewind, fast-forward, slow-motion, troca de disco) — não é um jogo
   rodando; é o palco de testes desta versão.
 
-## 4. Controles — 100% em vetor
+## 4. Controles — modelos 3D + desenhos em vetor
 
-Os 8 modelos são **desenhos vetoriais interativos** (SVG), fiéis ao layout
+Na 4.0.0 cada controle aparece também como **modelo 3D interativo**:
+arraste para girar, role/pince para zoom e veja botões, sticks e gatilhos
+acenderem ao vivo com o controle físico conectado. Os 8 modelos seguem
+disponíveis como **desenhos vetoriais interativos** (SVG), fiéis ao layout
 real: Xbox Series (branco), Xbox 360, DualSense, DualShock 4, DualShock 2,
 PlayStation 1 Original (sem analógicos), GameSir G8 e GameSir X2.
 
@@ -161,7 +172,7 @@ PlayStation 1 Original (sem analógicos), GameSir G8 e GameSir X2.
   ligados — e o **log de eventos** (`INFO_*`, `ERR_BIOS_*`) para entender
   qualquer falha de boot.
 - **Refazer o assistente:** reabre o wizard da primeira abertura.
-- **Sobre:** versão (3.0.0), política BYOB, limites honestos e créditos.
+- **Sobre:** versão (4.0.0), política BYOB, limites honestos e créditos.
 
 ## 7. EmulAI — assistente local
 
@@ -203,11 +214,32 @@ wizard guia você etapa por etapa — pode avançar, voltar ou pular:
    Patches/Logs;
 4. **Importar BIOS (opcional)** — validação por hash na hora;
 5. **Importar jogos (opcional)** — seus dumps entram na Biblioteca;
-6. **Controle** — conectar (USB/Bluetooth) e testar no desenho vetorial;
+6. **Controle** — conectar (USB/Bluetooth) e testar no modelo 3D/vetor;
 7. **Concluir** — resumo do detectado e entrada na Biblioteca.
 
 Pular etapas não quebra nada: BIOS, Biblioteca e Controles fazem o mesmo
 depois, a qualquer momento.
+
+## App Electron e pastas de dados (4.0.0)
+
+No app desktop, o menu nativo **Arquivo** traz **Importar BIOS…**,
+**Importar ROMs…**, **Abrir pasta de dados** e **Sair**; **Exibir** traz
+recarregar, zoom e tela cheia (F11); **Ajuda** traz o guia de instalação e
+o Sobre. Importar usa o **diálogo nativo** do sistema operacional e o hash
+MD5/SHA-256 é calculado localmente pelo Electron.
+
+As pastas de dados são reais e criadas na primeira abertura:
+
+- **Windows:** `%APPDATA%\W3Labs-EmulAI\data\` com `BIOS`, `ROMs`, `Saves`,
+  `States`, `Shaders`, `Cheats`, `Patches` e `Logs`; o registro de
+  metadados fica em `%APPDATA%\W3Labs-EmulAI\registry.json`.
+- **Linux:** `~/.config/W3Labs-EmulAI/data/` · **macOS:**
+  `~/Library/Application Support/W3Labs-EmulAI/data/`.
+
+Desinstalar o programa **não apaga** essas pastas. Faça backup de
+`Saves`/`States`. Instalação passo a passo (NSIS/portable, SmartScreen):
+[`../INSTALACAO.md`](../INSTALACAO.md). Para desenvolvedores (rodar e
+empacotar): [`../apps/electron/README.md`](../apps/electron/README.md).
 
 ## Nota sobre marcas e logos
 
@@ -224,6 +256,6 @@ ou ROM dos fabricantes acompanha o produto (política BYOB).
 
 ---
 
-**W3 Labs** · W3Labs-EmulAI 3.0.0 "Edição Completa" ·
+**W3 Labs** · W3Labs-EmulAI 4.0.0 "Electron 3D" ·
 [Instalação](../INSTALACAO.md) · [Changelog](CHANGELOG.md) ·
 [README](../README.md)

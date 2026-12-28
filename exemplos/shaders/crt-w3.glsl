@@ -1,4 +1,4 @@
-// W3Labs-EmulAI 3.0.0 - Shader CRT (exemplo original W3 Labs)
+// W3Labs-EmulAI 4.0.0 - Shader CRT (exemplo original W3 Labs)
 // Passe unico GLSL estilo RetroArch: mascara RGB de tubo + scanlines
 // suaves + vinheta leve. Usado pelo preset crt-w3.glslp ao lado.
 // Parametros ajustaveis (PARAMETER_UNIFORM) aparecem no menu do core.

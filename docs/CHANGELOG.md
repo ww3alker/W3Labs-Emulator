@@ -4,6 +4,103 @@ Todas as versões do hub de emulação da **W3 Labs**. Política permanente em
 todas elas: **BYOB** — nenhuma BIOS, firmware ou ROM proprietária é embutida
 ou linkada; o usuário importa os próprios arquivos e a validação é por hash.
 
+## 4.0.0 "W3Labs Gaming · Electron 3D" — 2026-12-28
+
+- **EmulAI online via UnoRouter (modelo `free-auto`):** comandos continuam
+  executando localmente no app; perguntas livres vão para
+  `https://api.unorouter.com/v1/chat/completions` com streaming, histórico
+  e contexto do estado do app (tela, controle, BIOS prontas, emuladores
+  instalados). **Nenhuma chave acompanha o projeto:** cole a sua em
+  **Ajustes → IA UnoRouter** (no Electron fica criptografada neste PC com
+  safeStorage e nunca é exibida de volta; no navegador fica só no
+  localStorage do aparelho) ou defina a variável de ambiente
+  `UNOROUTER_API_KEY` (veja `.env.example`; ela tem prioridade). Modelo
+  configurável em Ajustes, padrão `free-auto`. Plano free pode oscilar
+  (429/503): a EmulAI avisa e cai para os comandos locais.
+
+
+A versão desktop de verdade: o **Electron substitui o React Native** e os
+controles ganham **modelos 3D**.
+
+### Novidades
+
+- **Só para PC, tudo responsivo:** layout de celular removido (inclusive o
+  editor de controle virtual touch). A interface é desktop e responsiva
+  para janelas/monitores de PC — testada em 1024×640 (janela mínima do
+  Electron), 1280×720, 1366×768, 1440×900, 1600×900, 1920×1080,
+  2560×1440 e ultrawide 3440×1440, sem overflow horizontal; em janela
+  estreita os painéis empilham de forma usável, com o rail à esquerda.
+- **Download automático de emuladores (PS2/PS3/Xbox 360):** nova tela
+  **Emuladores** com PCSX2, RPCS3 e Xenia. No app Electron, um clique
+  resolve a release oficial mais recente (API pública do GitHub:
+  `PCSX2/pcsx2`, `RPCS3/rpcs3-binaries-win`,
+  `xenia-project/release-builds-windows`), baixa com progresso
+  (bytes/%/velocidade, cancelável), confere tamanho + SHA-256, extrai
+  ZIP/7z (7za embutido) e instala em `Emuladores/<nome>` na pasta de
+  dados, com Abrir/Pasta/Atualizar/Remover e registro de versão/data.
+  Allowlist de hosts oficiais; **nenhum BIOS/firmware/ROM/chave é
+  baixado** (BIOS do PS2 e firmware do PS3 são do usuário — BYOB; Xenia
+  não requer BIOS). No navegador/standalone, os cards mostram a versão
+  oficial e abrem a página oficial. Consoles/Biblioteca de PS2/PS3/Xbox
+  360 apontam para o emulador; a EmulAI entende “baixa o emulador de
+  PS2/PS3/Xbox 360” e “atualiza emuladores”.
+- **Animação de entrada limpa:** abertura W3Labs Gaming de ~1,7 s, sem
+  picuinhas — fundo roxo discreto, só a logo do W3 no centro entrando
+  com fade + escala leve e "W3Labs-EmulAI" em fade suave abaixo, com
+  fade-out limpo para a Biblioteca. Pulável com clique/tecla, respeita
+  `prefers-reduced-motion`, tem liga/desliga e "Rever animação de
+  entrada" em Ajustes.
+
+- **App desktop Electron** (`apps/electron/`, Electron 31): janela própria
+  1440×900 (mín. 1024×640), instância única, menu em pt-BR (Arquivo:
+  Importar BIOS/ROMs, Abrir pasta de dados, Sair; Exibir: recarregar/zoom/
+  tela cheia; Ajuda: instalação/Sobre) e a mesma interface de
+  `apps/desktop-web/` como renderer. Empacotamento com electron-builder:
+  **instalador NSIS + portable** no Windows x64 e **AppImage/.deb** no
+  Linux (`npm run dist:win` / `dist:linux` em `apps/electron/`).
+- **React Native removido:** `apps/mobile/` (telas, componentes, specs
+  nativas, android/ios) saiu do monorepo. Antes era React Native nas
+  2.0.0/3.0.0 (código-fonte, nunca compilado neste ambiente); substituído
+  pelo Electron na 4.0.0.
+- **Identidade W3Labs Gaming:** logo roxa do W3 (imagem exata) no
+  splash, rail, topbar (selo GAMING), wizard, Sobre, favicon e ícone do
+  Electron (PNG 16–512 + .ico); aurora/vidro no roxo da logo.
+- **Controles dinâmicos:** Xbox Preto, DualSense e GameSir Laranja das
+  imagens do W3, recortados do fundo e animados (inclinação 3D com o
+  mouse, flutuação, sombra, hotspots que acendem/apertam com clique,
+  teclado e Gamepad API, analógicos com indicador, selos de gatilho,
+  glow de Luzes), em seção própria ao lado dos 14 modelos 3D, no wizard
+  e em vitrine girando na Biblioteca.
+- **Fonte Nokia Pure Headline em tudo**, embutida offline — aproximação
+  livre declarada (Fira Sans OFL 400/600/700/800 nomeada na pilha como
+  Nokia Pure Headline; a oficial é proprietária da Nokia).
+- **Controles 3D:** 14 modelos 3D interativos na tela Controles
+  (girar/zoom, botões acendendo com o gamepad real).
+- **Pastas de dados reais + diálogos nativos:** o Electron cria
+  `BIOS/ROMs/Saves/States/Shaders/Cheats/Patches/Logs` em
+  `%APPDATA%\W3Labs-EmulAI\data\` (Windows; equivalentes em Linux/macOS),
+  importa BIOS/ROMs pelo diálogo nativo do sistema e calcula
+  **MD5 + SHA-256 localmente** (streaming, no processo principal). Ponte
+  segura `window.w3Electron` (contextIsolation + sandbox, IPC validado,
+  sem expor o sistema de arquivos à interface); registry de metadados em
+  JSON atômico em `userData`. Desinstalar não apaga os dados.
+- **Sem WebView2:** o Chromium vai embutido no Electron; o instalador
+  `.bat`/Neutralinojs das versões anteriores virou legado documentado em
+  `packaging/`. O HTML standalone continua como alternativa no navegador.
+- Documentação atualizada: README, `INSTALACAO.md`/`.txt` (NSIS/portable +
+  alternativa HTML), guia do usuário (seção Electron/pastas reais), ERS e
+  `apps/electron/README.md` (como rodar/empacotar, segurança, limites).
+
+### Limites que continuam (honestos)
+
+- Ainda **não executa ROM/BIOS**: a arena é cena de teste local declarada;
+  quem roda os jogos são os cores Libretro/standalone externos do usuário.
+- Só para PC nesta versão (React Native e layout de celular removidos;
+  o HTML standalone é a interface de PC no navegador).
+- OCR/tradução da EmulAI é **demonstração local rotulada**, sem modelo real.
+- Instalador/portable sem assinatura digital: SmartScreen pode avisar na
+  primeira abertura.
+
 ## 3.0.0 "Edição Completa" — 2026-12-28
 
 A versão do pacote completo: tudo num zip só, com instalação guiada.

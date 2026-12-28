@@ -1,6 +1,6 @@
 {
-  "_sobre": "W3Labs-EmulAI 3.0.0 - exemplo de perfil de controle exportavel (criado pela W3 Labs). Espelha a tela Controles: perfis 1-4 por modelo, luzes, taxa de relatorio, zona morta, gatilhos e remapeamento com camada Shift. Copie, ajuste os valores e importe/cole na configuracao do seu controle.",
-  "app_version": "3.0.0",
+  "_sobre": "W3Labs-EmulAI 4.0.0 - exemplo de perfil de controle exportavel (criado pela W3 Labs). Espelha a tela Controles: perfis 1-4 por modelo, luzes, taxa de relatorio, zona morta, gatilhos e remapeamento com camada Shift. Copie, ajuste os valores e importe/cole na configuracao do seu controle.",
+  "app_version": "4.0.0",
   "format": "w3labs-emulai-controller-profile",
   "format_version": 1,
   "is_default": false,

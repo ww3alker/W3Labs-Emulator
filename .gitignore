@@ -6,6 +6,7 @@ __pycache__/
 .pytest_cache/
 build/
 dist/
+dist-electron/
 .gradle/
 Pods/
 DerivedData/
@@ -37,3 +38,8 @@ Thumbs.db
 .vscode/
 *.log
 .env
+!.env.example
+
+# Saída local do workflow de release
+release-assets/
+staging-projeto/

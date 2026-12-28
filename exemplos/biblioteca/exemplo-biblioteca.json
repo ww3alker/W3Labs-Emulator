@@ -1,6 +1,6 @@
 {
-  "_sobre": "W3Labs-EmulAI 3.0.0 - exemplo de biblioteca exportavel (criado pela W3 Labs). Titulos ficticios, nenhum jogo real, nenhum hash real: os campos md5/sha256/crc32 estao null de proposito. Use como modelo do formato: system_id segue schemas/bios_manifest.json, boot_mode e FULL|FAST|HLE e region e NTSC-U|NTSC-J|PAL|ANY (os mesmos CHECKs de schemas/sqlite_local_v1.sql).",
-  "app_version": "3.0.0",
+  "_sobre": "W3Labs-EmulAI 4.0.0 - exemplo de biblioteca exportavel (criado pela W3 Labs). Titulos ficticios, nenhum jogo real, nenhum hash real: os campos md5/sha256/crc32 estao null de proposito. Use como modelo do formato: system_id segue schemas/bios_manifest.json, boot_mode e FULL|FAST|HLE e region e NTSC-U|NTSC-J|PAL|ANY (os mesmos CHECKs de schemas/sqlite_local_v1.sql).",
+  "app_version": "4.0.0",
   "exported_at": "2026-12-28T12:00:00-03:00",
   "format": "w3labs-emulai-library",
   "format_version": 1,

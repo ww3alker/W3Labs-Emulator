@@ -1,4 +1,4 @@
-# Patches e soft-patching — W3Labs-EmulAI 3.0.0
+# Patches e soft-patching — W3Labs-EmulAI 4.0.0
 
 Patches são arquivos pequenos (`.ips`, `.bps`) com **traduções, correções ou
 mods** feitos pela comunidade. Eles **não contêm o jogo**: só as diferenças
@@ -58,5 +58,5 @@ Veja um exemplo funcionando (dados sintéticos, nenhum jogo real) rodando
 
 ---
 
-**W3 Labs** · W3Labs-EmulAI 3.0.0 · [Instalação](../../INSTALACAO.md) ·
+**W3 Labs** · W3Labs-EmulAI 4.0.0 · [Instalação](../../INSTALACAO.md) ·
 [Guia do usuário](../../docs/GUIA-DO-USUARIO.md)

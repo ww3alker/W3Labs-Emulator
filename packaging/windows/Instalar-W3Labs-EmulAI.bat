@@ -1,6 +1,6 @@
 @echo off
 rem ============================================================
-rem  W3Labs-EmulAI 3.0.0 "Edicao Completa" - Instalador (Windows)
+rem  W3Labs-EmulAI 4.0.0 "Edicao Completa" - Instalador (Windows)
 rem  W3 Labs - instalacao passo a passo, sem administrador.
 rem  - Nao baixa nada da internet.
 rem  - Nao apaga dados: BIOS, ROMs e Saves existentes ficam intactos.
@@ -8,7 +8,7 @@ rem  - Pode ser executado de novo por cima de uma instalacao atual.
 rem  Texto em ASCII puro de proposito (compatibilidade do cmd.exe).
 rem ============================================================
 setlocal EnableExtensions
-title Instalar W3Labs-EmulAI 3.0.0 - W3 Labs
+title Instalar W3Labs-EmulAI 4.0.0 - W3 Labs
 
 set "SRC=%~dp0"
 set "ROOT=%USERPROFILE%\W3Labs-EmulAI"
@@ -16,7 +16,7 @@ set "EXE_NAME=W3Labs-EmulAI.exe"
 set "EXE_SRC="
 
 echo ============================================================
-echo  W3Labs-EmulAI 3.0.0 - Edicao Completa
+echo  W3Labs-EmulAI 4.0.0 - Edicao Completa
 echo  Instalador passo a passo da W3 Labs
 echo ============================================================
 echo.
@@ -90,7 +90,7 @@ exit /b 1
 
 echo.
 echo [5/7] Criando atalhos na Area de Trabalho e no Menu Iniciar ...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ws = New-Object -ComObject WScript.Shell; $exe = Join-Path $env:USERPROFILE 'W3Labs-EmulAI\W3Labs-EmulAI.exe'; $dir = Join-Path $env:USERPROFILE 'W3Labs-EmulAI'; $desk = [Environment]::GetFolderPath('Desktop'); $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'W3 Labs'; New-Item -ItemType Directory -Force -Path $menu | Out-Null; foreach ($p in @((Join-Path $desk 'W3Labs-EmulAI.lnk'), (Join-Path $menu 'W3Labs-EmulAI.lnk'))) { $s = $ws.CreateShortcut($p); $s.TargetPath = $exe; $s.WorkingDirectory = $dir; $s.Description = 'W3Labs-EmulAI 3.0.0 - W3 Labs'; $s.IconLocation = $exe + ',0'; $s.Save() }"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ws = New-Object -ComObject WScript.Shell; $exe = Join-Path $env:USERPROFILE 'W3Labs-EmulAI\W3Labs-EmulAI.exe'; $dir = Join-Path $env:USERPROFILE 'W3Labs-EmulAI'; $desk = [Environment]::GetFolderPath('Desktop'); $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'W3 Labs'; New-Item -ItemType Directory -Force -Path $menu | Out-Null; foreach ($p in @((Join-Path $desk 'W3Labs-EmulAI.lnk'), (Join-Path $menu 'W3Labs-EmulAI.lnk'))) { $s = $ws.CreateShortcut($p); $s.TargetPath = $exe; $s.WorkingDirectory = $dir; $s.Description = 'W3Labs-EmulAI 4.0.0 - W3 Labs'; $s.IconLocation = $exe + ',0'; $s.Save() }"
 if errorlevel 1 goto shortcut_warn
 echo  OK: atalho na Area de Trabalho criado.
 echo  OK: atalho no Menu Iniciar, pasta "W3 Labs", criado.

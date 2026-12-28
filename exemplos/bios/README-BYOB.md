@@ -1,4 +1,4 @@
-# BYOB — Traga a sua BIOS (guia geral) — W3Labs-EmulAI 3.0.0
+# BYOB — Traga a sua BIOS (guia geral) — W3Labs-EmulAI 4.0.0
 
 **BYOB = Bring Your Own BIOS (traga a sua BIOS).** O W3Labs-EmulAI **não
 inclui, não baixa e não linka** BIOS, firmware ou chaves de nenhum console —
@@ -60,7 +60,7 @@ documentação da comunidade do seu sistema e leia as regras dela):
 ## Nomes esperados pelo manifesto
 
 Fonte: `schemas/bios_manifest.json` (o mesmo manifesto lido pela interface,
-core C++, backend e mobile). "Exige BIOS" = o sistema não roda direito sem o
+core C++, backend e Electron). "Exige BIOS" = o sistema não roda direito sem o
 arquivo; "HLE" = existe fallback sem BIOS, com compatibilidade menor.
 
 | Sistema | Exige BIOS | Fallback HLE | Arquivo(s) esperado(s) |
@@ -101,5 +101,5 @@ Observações:
 
 ---
 
-**W3 Labs** · W3Labs-EmulAI 3.0.0 · [Instalação](../../INSTALACAO.md) ·
+**W3 Labs** · W3Labs-EmulAI 4.0.0 · [Instalação](../../INSTALACAO.md) ·
 [Guia do usuário](../../docs/GUIA-DO-USUARIO.md)

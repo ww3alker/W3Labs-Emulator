@@ -1,4 +1,4 @@
-# W3Labs-EmulAI 3.0.0 - Preset CRT (exemplo original W3 Labs)
+# W3Labs-EmulAI 4.0.0 - Preset CRT (exemplo original W3 Labs)
 # Preset de shader estilo RetroArch (.glslp): 1 passe, arquivo ao lado.
 # Como usar: copie crt-w3.glslp + crt-w3.glsl para
 # %USERPROFILE%\W3Labs-EmulAI\Shaders\ e selecione o preset no core

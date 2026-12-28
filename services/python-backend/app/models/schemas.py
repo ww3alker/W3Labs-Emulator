@@ -101,3 +101,17 @@ class DiagnoseResponse(BaseModel):
     severity: Literal["ok", "warning", "error"]
     findings: list[str]
     recommendations: list[str]
+
+class AiChatMessage(BaseModel):
+    role: Literal["system", "user", "assistant"]
+    content: str = Field(min_length=1, max_length=12000)
+
+class AiChatRequest(BaseModel):
+    """Proxy UnoRouter: a chave vem do ambiente do servidor, nunca do cliente."""
+    messages: list[AiChatMessage] = Field(min_length=1, max_length=40)
+    model: str | None = None  # padrão free-auto (ou UNOROUTER_MODEL)
+    stream: bool = False
+
+class AiChatResponse(BaseModel):
+    content: str
+    model: str

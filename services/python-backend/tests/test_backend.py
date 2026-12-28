@@ -74,3 +74,35 @@ def test_dat_parser():
     assert len(entries) == 1
     assert entries[0].rom_name == "Game (USA).bin" and entries[0].size_bytes == 524288
     assert entries[0].crc32 == "deadbeef"
+
+def test_ai_chat_sem_chave_503(monkeypatch):
+    monkeypatch.delenv("UNOROUTER_API_KEY", raising=False)
+    r = client.post("/api/v1/ai/chat", json={
+        "messages": [{"role": "user", "content": "oi"}]})
+    assert r.status_code == 503
+    assert "UNOROUTER_API_KEY" in r.json()["detail"]
+
+def test_ai_chat_mock_free_auto(monkeypatch):
+    import io, json as _json
+    from app.services import unorouter
+    monkeypatch.setenv("UNOROUTER_API_KEY", "chave-de-teste")
+    seen = {}
+    class Resp(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): self.close()
+    def fake_urlopen(req, timeout=None):
+        seen["url"] = req.full_url
+        seen["body"] = _json.loads(req.data)
+        if seen["body"]["stream"]:
+            return Resp(b'data: {"choices":[{"delta":{"content":"Oi"}}]}\n\ndata: [DONE]\n\n')
+        return Resp(_json.dumps(
+            {"choices": [{"message": {"content": "pong"}}]}).encode())
+    monkeypatch.setattr(unorouter.urllib.request, "urlopen", fake_urlopen)
+    r = client.post("/api/v1/ai/chat", json={
+        "messages": [{"role": "user", "content": "oi"}]})
+    assert r.status_code == 200
+    assert r.json() == {"content": "pong", "model": "free-auto"}
+    assert seen["url"] == "https://api.unorouter.com/v1/chat/completions"
+    r = client.post("/api/v1/ai/chat", json={
+        "messages": [{"role": "user", "content": "oi"}], "stream": True})
+    assert r.status_code == 200 and "Oi" in r.text and "[DONE]" in r.text

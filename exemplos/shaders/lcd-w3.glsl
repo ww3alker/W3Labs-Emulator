@@ -1,4 +1,4 @@
-// W3Labs-EmulAI 3.0.0 - Shader LCD (exemplo original W3 Labs)
+// W3Labs-EmulAI 4.0.0 - Shader LCD (exemplo original W3 Labs)
 // Passe unico GLSL estilo RetroArch: grade de pixels de portatil
 // (Game Boy/GBA/DS) com subpixels verticais. Preset: lcd-w3.slangp
 // (o passe e GLSL; cores Vulkan usam o mesmo preset apontando para um
