@@ -18,6 +18,7 @@ const { registerRegistryHandlers } = require('./registry');
 const { registerShellHandlers } = require('./shell');
 const { registerEmulatorHandlers } = require('./emulators');
 const { registerAiHandlers } = require('./ai');
+const { registerWikiHandlers } = require('./wiki');
 
 function registerIpc({ ipcMain, dialog, shell, app, getWindow, net, safeStorage }) {
   // Pastas que o usuário escolheu em diálogos nativos nesta sessão
@@ -47,6 +48,7 @@ function registerIpc({ ipcMain, dialog, shell, app, getWindow, net, safeStorage 
   registerShellHandlers({ ipcMain, shell, app });
   registerEmulatorHandlers({ ipcMain, shell, app, getWindow, net });
   registerAiHandlers({ ipcMain, app, safeStorage, net });
+  registerWikiHandlers({ ipcMain, net });
 }
 
 module.exports = { registerIpc };

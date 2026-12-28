@@ -1,4 +1,4 @@
-# W3Labs-EmulAI 4.1.0 "PS5"
+# W3Labs-EmulAI 4.2.0 "PS5 Limpo + Wikipédia"
 
 [![Release Windows (instalador)](https://github.com/ww3alker/W3Labs-Emulator/actions/workflows/release-windows.yml/badge.svg)](https://github.com/ww3alker/W3Labs-Emulator/actions/workflows/release-windows.yml)
 
@@ -6,7 +6,7 @@
 > [`.github/workflows/release-windows.yml`](.github/workflows/release-windows.yml)
 > compila o instalador NSIS + portátil no GitHub Actions (Windows) e publica
 > o release — dispare em *Actions → Release Windows (instalador) → Run
-> workflow* ou empurre a tag `v4.1.0`. Os binários do app viajam no repo
+> workflow* ou empurre a tag `v4.2.0`. Os binários do app viajam no repo
 > como texto base64 (`assets-base64/`) e são materializados no build.
 
 Hub de emulação multiplataforma da **W3 Labs**: **app desktop Electron**
@@ -36,22 +36,22 @@ CLI de ferramentas.
 Guia completo, numerado e em pt-BR: **[INSTALACAO.md](INSTALACAO.md)**
 (versão texto puro para o zip: `INSTALACAO.txt`).
 
-1. **Baixe o instalador Electron** `W3Labs-EmulAI-Setup-4.1.0.exe` na
+1. **Baixe o instalador Electron** `W3Labs-EmulAI-Setup-4.2.0.exe` na
    página de releases do projeto (recomendado) ou o pacote completo
    `W3Labs-EmulAI-Projeto-Completo.zip`. Alternativas:
-   `W3Labs-EmulAI-Portatil-4.1.0.exe` (portátil, sem instalar),
+   `W3Labs-EmulAI-Portatil-4.2.0.exe` (portátil, sem instalar),
    `W3Labs-EmulAI.html` solto (abre no navegador, offline) ou o
    código-fonte (desenvolvedores).
 2. **Extraia o zip** (botão direito → *Extrair tudo...*). Não rode de dentro
    do zip.
 3. **Instale:** dois cliques no instalador NSIS
-   (`W3Labs-EmulAI-Setup-4.1.0.exe`), escolha a pasta e conclua — ele
+   (`W3Labs-EmulAI-Setup-4.2.0.exe`), escolha a pasta e conclua — ele
    cria atalhos na Área de Trabalho e no Menu Iniciar, sem exigir
    administrador. Na primeira abertura o app cria as pastas de dados reais
    em `%APPDATA%\W3Labs-EmulAI\data\` (`BIOS`, `ROMs`, `Saves`, `States`,
    `Shaders`, `Cheats`, `Patches`, `Logs`).
    *Sem instalar:* dois cliques direto no portable
-   `W3Labs-EmulAI-Portatil-4.1.0.exe`.
+   `W3Labs-EmulAI-Portatil-4.2.0.exe`.
 4. **SmartScreen:** sem assinatura digital, o Windows pode avisar na primeira
    abertura — *Mais informações → Executar assim mesmo*. O Electron traz o
    próprio Chromium embutido: **não precisa de WebView2** nem de navegador.
@@ -72,13 +72,13 @@ Guia completo, numerado e em pt-BR: **[INSTALACAO.md](INSTALACAO.md)**
 
 | Item | Descrição |
 | --- | --- |
-| `W3Labs-EmulAI-Setup-4.1.0.exe` | Instalador Electron (NSIS) para Windows 64 bits: escolhe a pasta, cria atalhos, sem administrador. |
-| `W3Labs-EmulAI-Portatil-4.1.0.exe` | Versão portable do app Electron, roda sem instalar. |
+| `W3Labs-EmulAI-Setup-4.2.0.exe` | Instalador Electron (NSIS) para Windows 64 bits: escolhe a pasta, cria atalhos, sem administrador. |
+| `W3Labs-EmulAI-Portatil-4.2.0.exe` | Versão portable do app Electron, roda sem instalar. |
 | `W3Labs-EmulAI.html` | Interface completa em um HTML standalone, offline, sem CDN (alternativa sem Electron). |
 | `Instalar-W3Labs-EmulAI.bat` / `Desinstalar-W3Labs-EmulAI.bat` | Scripts legados das versões ≤3.0.0 (fonte em `packaging/windows/`); desde a 4.0.0 quem instala é o NSIS. |
 | `INSTALACAO.md` / `INSTALACAO.txt` | Instalação numerada completa (Markdown + texto puro). |
 | `docs/GUIA-DO-USUARIO.md` | Guia de todas as telas e comandos da EmulAI. |
-| `docs/CHANGELOG.md` | Histórico 1.0.0 → 1.1.0 → 2.0.0 → 3.0.0 → 4.0.0 → 4.1.0. |
+| `docs/CHANGELOG.md` | Histórico 1.0.0 → 1.1.0 → 2.0.0 → 3.0.0 → 4.0.0 → 4.1.0 → 4.2.0. |
 | `exemplos/` | Cheat `.cht`, shaders CRT/Scanlines/LCD, soft-patching, guia BYOB, biblioteca e perfil de controle em JSON. Nada proprietário. |
 | `packaging/` | Scripts `build-core`, `run-backend`, `run-cli-exemplos` (`.bat` + `.sh`) e o banco SQLite inicial vazio. |
 | Logos dos fabricantes | `fabricante-*.webp` (imagens do W3 otimizadas) embutidos como data URI no HTML standalone/.exe e nos assets do release; num push de código só-texto a interface cai para os badges de texto `fabricante-*.svg` — ver `apps/desktop-web/assets/logos/README.md`. |
@@ -89,6 +89,11 @@ consoles são marcas da Nintendo; SEGA e seus consoles são marcas da SEGA.
 Os logos são usados apenas para identificar sistemas/controles compatíveis
 (uso nominativo), sem afiliação, patrocínio ou endosso. O W3Labs-EmulAI é um
 produto da W3 Labs, sem vínculo com essas empresas.
+
+## Novidades da 4.2.0 "PS5 Limpo + Wikipédia"
+
+- **O mais limpo possível:** cada tela só com o essencial PS5 (barra superior, tiles, título grande, 1–2 pílulas + `···`). Grades duplicadas, filtros, textos longos e cards redundantes saíram da vista inicial e vivem sob demanda: menu `···`, botões discretos "Biblioteca completa / Todos os consoles e cores / Detalhes e downloads / Todos os controles / Ajustes do controle" e painéis limpos. Biblioteca vazia é um convite único para importar. Nenhuma função removida.
+- **Wikipédia (API pública, sem chave):** ao selecionar jogo, console, controle ou fabricante, o EmulAI busca logo/imagem e descrição na Wikipédia (pt → en), mostra no fundo/tile com o degradê PS5 por cima e o crédito+link da fonte. Busca manual "Buscar na Wikipédia" no menu `···` aplica a imagem ao item (salva só a URL neste aparelho, cache local de 30 dias, fallback silencioso offline para a arte própria). Imagens/textos são dos autores/Wikimedia, com as licenças próprias de cada arquivo — nada é embutido no repo/release.
 
 ## Novidades da 4.1.0 "PS5"
 
@@ -272,6 +277,6 @@ empacotamento antigo via Neutralinojs ficou como legado em
 
 ---
 
-**W3 Labs** · W3Labs-EmulAI 4.1.0 "PS5" ·
+**W3 Labs** · W3Labs-EmulAI 4.2.0 "PS5 Limpo + Wikipédia" ·
 [Instalação](INSTALACAO.md) · [Guia do usuário](docs/GUIA-DO-USUARIO.md) ·
 [Changelog](docs/CHANGELOG.md)

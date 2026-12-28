@@ -1,4 +1,4 @@
-# W3Labs-EmulAI 4.1.0 "PS5" — Instalação passo a passo
+# W3Labs-EmulAI 4.2.0 "PS5 Limpo + Wikipédia" — Instalação passo a passo
 
 Guia completo de instalação no **Windows 10/11 (64 bits)**, em português.
 A partir da 4.0.0 o programa é um **app Electron** (substitui o app mobile
@@ -23,8 +23,8 @@ Depois de abrir o app, a tela **Emuladores** baixa e instala automaticamente os 
 
 | Arquivo | Para quem | O que tem dentro |
 | --- | --- | --- |
-| **`W3Labs-EmulAI-Setup-4.1.0.exe`** | **Quase todo mundo (recomendado)** | Instalador Electron (NSIS): instala o programa, cria atalhos na Área de Trabalho e no Menu Iniciar, sem administrador. |
-| `W3Labs-EmulAI-Portatil-4.1.0.exe` | Quem só quer abrir rápido, sem instalar | Versão portable do app Electron: roda direto, sem instalar e sem criar atalhos. |
+| **`W3Labs-EmulAI-Setup-4.2.0.exe`** | **Quase todo mundo (recomendado)** | Instalador Electron (NSIS): instala o programa, cria atalhos na Área de Trabalho e no Menu Iniciar, sem administrador. |
+| `W3Labs-EmulAI-Portatil-4.2.0.exe` | Quem só quer abrir rápido, sem instalar | Versão portable do app Electron: roda direto, sem instalar e sem criar atalhos. |
 | `W3Labs-EmulAI-Projeto-Completo.zip` | Desenvolvedores / quem quer o código | Projeto completo (monorepo): interface, Electron, core C++, backend, CLI, docs, exemplos e assets — sem node_modules. |
 | `W3Labs-EmulAI.html` (solto) | Quem quer testar no navegador, ou não usa Windows | A interface completa em um único HTML, offline, sem CDN. Abra com dois cliques em qualquer navegador moderno. Sem os diálogos/pastas nativos do Electron. |
 | Código-fonte do projeto (zip do repositório) | Desenvolvedores | Monorepo completo: interface web, app Electron (`apps/electron/`), core C++20, backend Python/FastAPI, CLI, schemas, docs e exemplos. |
@@ -44,7 +44,7 @@ para o Passo 3.
 
 ### Opção A — Com o instalador Electron (NSIS, recomendado)
 
-1. Dê dois cliques em **`W3Labs-EmulAI-Setup-4.1.0.exe`**.
+1. Dê dois cliques em **`W3Labs-EmulAI-Setup-4.2.0.exe`**.
 2. Se o SmartScreen avisar, clique em **Mais informações → Executar assim
    mesmo** (veja o Passo 4).
 3. Escolha a **pasta de instalação** (o padrão serve para quase todo mundo)
@@ -61,7 +61,7 @@ BIOS, ROMs, saves e configurações.
 
 ### Opção B — Sem instalar (portable)
 
-Dê dois cliques direto no **`W3Labs-EmulAI-Portatil-4.1.0.exe`**. Ele
+Dê dois cliques direto no **`W3Labs-EmulAI-Portatil-4.2.0.exe`**. Ele
 roda sem instalar e sem criar atalhos; as pastas de dados são criadas no
 mesmo lugar da Opção A (`%APPDATA%\W3Labs-EmulAI\data\`), então biblioteca,
 registro de BIOS (só hashes/metadados), perfis e configurações persistem
@@ -318,7 +318,7 @@ pessoal ou proprietário vai dentro dele — só a estrutura vazia.
 
 ---
 
-**W3 Labs** · W3Labs-EmulAI 4.1.0 "PS5" · Windows 64 bits ·
+**W3 Labs** · W3Labs-EmulAI 4.2.0 "PS5 Limpo + Wikipédia" · Windows 64 bits ·
 Guia do usuário: [`docs/GUIA-DO-USUARIO.md`](docs/GUIA-DO-USUARIO.md) ·
 Histórico de versões: [`docs/CHANGELOG.md`](docs/CHANGELOG.md)
 

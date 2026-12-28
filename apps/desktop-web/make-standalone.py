@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera ~/workspace/your_files/W3Labs-EmulAI.html standalone 4.1.0 (tudo inline, sem CDN).
+"""Gera ~/workspace/your_files/W3Labs-EmulAI.html standalone 4.2.0 (tudo inline, sem CDN).
 
 - Os 14 controles 3D (js/controllers3d.js + vendor/three.min.js Three.js r149 MIT)
   são embutidos inline neste standalone.
@@ -100,7 +100,7 @@ def main() -> int:
         if f"url({rel})" not in html:
             print(f"ERRO: @font-face {rel} não encontrado", file=sys.stderr); return 1
         html = html.replace(f"url({rel})", "url(" + data_uri(HERE / rel, "font/woff2") + ")")
-    if "4.1.0" not in html or "Assistente de instalação" not in html or "W3Controllers3D" not in html or "W3LABS GAMING" not in html or "Open Sans" not in html or "dinamico-xbox-preto" not in html:
+    if "4.2.0" not in html or "wikiLookup" not in html or "Assistente de instalação" not in html or "W3Controllers3D" not in html or "W3LABS GAMING" not in html or "Open Sans" not in html or "dinamico-xbox-preto" not in html:
         print("ERRO: standalone sem versão 3.0.0/assistente de instalação", file=sys.stderr)
         return 1
 
@@ -119,7 +119,7 @@ def main() -> int:
     OUT.write_text(html, encoding="utf-8")
     print(f"OK: {OUT} ({OUT.stat().st_size} bytes, {len(logos)} badges + "
           f"{len(maker_logos)} logos de fabricante + logo Gaming + {len(dyn)} dinâmicos + "
-          f"fonte Open Sans OFL inline, wizard 4.1.0, Three.js+controles 3D inline, sem CDN)")
+          f"fonte Open Sans OFL inline, wizard 4.2.0, Three.js+controles 3D inline, sem CDN)")
     return 0
 
 

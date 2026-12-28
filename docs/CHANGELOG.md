@@ -4,6 +4,41 @@ Todas as versões do hub de emulação da **W3 Labs**. Política permanente em
 todas elas: **BYOB** — nenhuma BIOS, firmware ou ROM proprietária é embutida
 ou linkada; o usuário importa os próprios arquivos e a validação é por hash.
 
+## 4.2.0 "PS5 Limpo + Wikipédia" — 2026-12-28
+
+- **O mais limpo possível, sem poluição visual:** cada tela só com o
+  essencial PS5 (barra superior, fileira de tiles, título grande, 1–2
+  pílulas + `···`). Saíram da vista inicial: grades duplicadas abaixo do
+  hero (jogos/consoles repetindo os tiles), showcase, Must see, cards de
+  info redundantes, textos explicativos longos, chips/filtros em excesso,
+  badges repetidos e o botão de tema da barra. O secundário vive sob
+  demanda, onde o PS5 põe: menu `···` limpo (detalhes/Wikipédia/favoritar),
+  botões discretos que abrem painéis ("Biblioteca completa", "Todos os
+  consoles e cores", "Detalhes e downloads", "Todos os controles",
+  "Ajustes do controle"), tabelas de hashes da BIOS em "Arquivos esperados
+  e hashes" recolhível. Biblioteca vazia vira um convite único e limpo
+  para importar, sem grade de consoles. Nenhuma função removida.
+- **API da Wikipédia (sem chave, CORS `origin=*`):** enriquecimento
+  automático e preguiçoso ao selecionar jogo/console/controle/fabricante —
+  mapa de termos certos (ex.: "PlayStation 2", "Super Nintendo
+  Entertainment System", "DualSense", nome do jogo limpo de (USA)/tags),
+  pt.wikipedia.org com fallback en.wikipedia.org, `pageimages|extracts|info`
+  (thumbnail grande + descrição curta). A imagem entra no fundo (com o
+  degradê PS5 por cima) e no tile selecionado; descrição e crédito+link
+  da fonte aparecem no hero e nos detalhes. Cache local de 30 dias, fila
+  com debounce, fallback silencioso offline para a arte própria.
+- **Busca manual "Buscar na Wikipédia"** (menu `···` da Biblioteca,
+  Consoles e Controles): resultados com miniatura+título+resumo para
+  aplicar a imagem/logo ao item selecionado (salva só a URL neste
+  aparelho) ou só consultar na Wikipédia.
+- **Electron:** IPC `wiki` no processo principal (`net.fetch`, User-Agent
+  identificável, allowlist `*.wikipedia.org`; imagens só como URL do
+  Wikimedia). Standalone/navegador busca direto.
+- **Créditos/licenças:** imagens e textos são dos autores/Wikimedia, com
+  as licenças próprias de cada arquivo — crédito+link visíveis no hero,
+  nos detalhes e nota em Ajustes/Sobre. Nada é baixado/embutido no
+  repo/release (só URL + cache local do usuário).
+
 ## 4.1.0 "PS5" — 2026-12-28
 
 - **Interface inteira igual à do PS5**, de acordo com o CSS anexado pelo W3

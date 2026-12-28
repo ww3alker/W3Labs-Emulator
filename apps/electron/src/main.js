@@ -1,6 +1,6 @@
 'use strict';
 /**
- * W3Labs-EmulAI 4.1.0 "PS5" — processo principal (main).
+ * W3Labs-EmulAI 4.2.0 "PS5" — processo principal (main).
  *
  * O renderer é a interface de apps/desktop-web/index.html:
  * - desenvolvimento: ../desktop-web/index.html (relativo a apps/electron);

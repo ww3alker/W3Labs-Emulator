@@ -91,6 +91,14 @@ contextBridge.exposeInMainWorld('w3Electron', {
     },
   },
 
+  /** Wikipédia (API pública sem chave): logos/imagens/descrições.
+   *  lookup(term) -> {title,img,desc,url,lang}|null; search(term) -> lista.
+   *  Imagens são URLs do Wikimedia (crédito no app), nada é embutido. */
+  wiki: {
+    lookup: (term) => ipcRenderer.invoke('w3:wiki-lookup', term),
+    search: (term) => ipcRenderer.invoke('w3:wiki-search', term),
+  },
+
   /** Abre URL externa (só http/https) no navegador padrão. */
   openExternal: (url) => ipcRenderer.invoke('w3:open-external', url),
 
