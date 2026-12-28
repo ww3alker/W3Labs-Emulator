@@ -1,17 +1,17 @@
-# Fonte da interface — "Nokia Pure Headline" (aproximação embutida)
+# Fonte da interface — Open Sans (4.1.0 "PS5")
 
-A interface inteira usa a pilha **"Nokia Pure Headline"** (títulos, botões,
-menus, painéis, inputs, IA, wizard, toasts), com letter-spacing de headline
-nos títulos.
+A partir da **4.1.0**, de acordo com o CSS do W3 (export Figma da interface
+do PS5), a interface inteira usa **Open Sans** — pesos **300 (light),
+400 (regular), 600 (semibold) e 700 (bold)** — em títulos, abas, tiles,
+pílulas, painéis, inputs, IA, wizard e toasts.
 
-Declaração honesta: a **Nokia Pure Headline oficial é proprietária da
-Nokia** e não acompanha o projeto. Os arquivos
-`nokia-pure-headline-aprox-{400,600,700,800}.woff2` são a aproximação livre
-mais fiel disponível — **Fira Sans** (humanista, pesos 400/600/700/800,
-subset latin/pt-BR), licenciada sob a SIL Open Font License 1.1
-(`LICENSE-FiraSans-OFL.txt`) — nomeada na pilha CSS como
-"Nokia Pure Headline". Não é a fonte oficial exata.
+Troca declarada: até a 4.0.0 a pilha era "Nokia Pure Headline" (aproximação
+livre Fira Sans OFL, pois a oficial é proprietária da Nokia). O CSS do W3
+manda Open Sans, então os arquivos `open-sans-{300,400,600,700}.woff2`
+são a **Open Sans oficial** (subset latin/latin-ext pt-BR gerado com
+fontTools), licenciada sob a **SIL Open Font License 1.1**
+(`LICENSE-OpenSans-OFL.txt`).
 
 Embutida localmente (sem CDN): no standalone os `.woff2` viram data URI
-(`make-standalone.py`); no Electron vão em `extraResources`. Funciona
-offline nos dois.
+(`make-standalone.py`); no Electron vão em `extraResources`; no repositório
+viajam em `assets-base64/` e são materializados no build. Funciona offline.

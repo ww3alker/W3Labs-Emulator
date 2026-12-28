@@ -1,5 +1,5 @@
 {
-  "version": "4.0.0",
+  "version": "4.1.0",
   "files": [
     {
       "path": "apps/desktop-web/assets/controllers/dinamicos/dinamico-dualsense.webp",
@@ -20,28 +20,28 @@
       "sha256": "f0cfa7c4035bbb8b250fd8b9e53c1cd9d3c9276492ec80470158690decb126f5"
     },
     {
-      "path": "apps/desktop-web/assets/fonts/nokia-pure-headline-aprox-400.woff2",
-      "b64": "assets-base64/apps/desktop-web/assets/fonts/nokia-pure-headline-aprox-400.woff2.b64.txt",
-      "bytes": 17436,
-      "sha256": "20fc8f5517114d8294045f4cc21922e5dc0a756b744fb2323b159be15251b444"
+      "path": "apps/desktop-web/assets/fonts/open-sans-300.woff2",
+      "b64": "assets-base64/apps/desktop-web/assets/fonts/open-sans-300.woff2.b64.txt",
+      "bytes": 17840,
+      "sha256": "1668fed75da57855bc774fb091000f8f887909626091e0aaee36a1ece328456f"
     },
     {
-      "path": "apps/desktop-web/assets/fonts/nokia-pure-headline-aprox-600.woff2",
-      "b64": "assets-base64/apps/desktop-web/assets/fonts/nokia-pure-headline-aprox-600.woff2.b64.txt",
-      "bytes": 18264,
-      "sha256": "c54c82fece09141667023bb5ba783b91f0c5f462e300c8637e12043a6d966f53"
+      "path": "apps/desktop-web/assets/fonts/open-sans-400.woff2",
+      "b64": "assets-base64/apps/desktop-web/assets/fonts/open-sans-400.woff2.b64.txt",
+      "bytes": 17900,
+      "sha256": "9cc868b0afc64b874f937c7859ee136bcd33470998aad8d81d76872b0a877725"
     },
     {
-      "path": "apps/desktop-web/assets/fonts/nokia-pure-headline-aprox-700.woff2",
-      "b64": "assets-base64/apps/desktop-web/assets/fonts/nokia-pure-headline-aprox-700.woff2.b64.txt",
-      "bytes": 18408,
-      "sha256": "646f137aba2429d7acb2999d01930b2c9b599b82149ea31a41275e033022efed"
+      "path": "apps/desktop-web/assets/fonts/open-sans-600.woff2",
+      "b64": "assets-base64/apps/desktop-web/assets/fonts/open-sans-600.woff2.b64.txt",
+      "bytes": 17928,
+      "sha256": "334fcb5e395a1d4c6d5b98b5cd051f481b2be9fe6acca60c7d7ddaa2235fa09d"
     },
     {
-      "path": "apps/desktop-web/assets/fonts/nokia-pure-headline-aprox-800.woff2",
-      "b64": "assets-base64/apps/desktop-web/assets/fonts/nokia-pure-headline-aprox-800.woff2.b64.txt",
-      "bytes": 18404,
-      "sha256": "9699cd1db9e3db78a7378e3a031d2f919a29f8256ad6126d4bee650e8046d671"
+      "path": "apps/desktop-web/assets/fonts/open-sans-700.woff2",
+      "b64": "assets-base64/apps/desktop-web/assets/fonts/open-sans-700.woff2.b64.txt",
+      "bytes": 17624,
+      "sha256": "0a87130ccfbdbb690d5e3deda10a238c508954c111d78859fee01d01e966b136"
     },
     {
       "path": "apps/desktop-web/assets/logos/fabricante-nintendo.webp",

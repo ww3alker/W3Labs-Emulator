@@ -3,20 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>W3Labs-EmulAI 4.0.0 — W3Labs Gaming · Electron 3D</title>
+<title>W3Labs-EmulAI 4.1.0 — PS5 · W3Labs Gaming · Electron 3D</title>
 <link rel="icon" type="image/png" href="assets/logos/favicon.png">
-<meta name="description" content="W3Labs-EmulAI 4.0.0 W3Labs Gaming — app desktop Electron só para PC, controles dinâmicos das suas imagens + 14 modelos 3D interativos, assistente de instalação, biblioteca, BIOS BYOB, consoles e cores, saves e EmulAI local. Sem BIOS/ROM embutidas.">
+<meta name="description" content="W3Labs-EmulAI 4.1.0 PS5 — interface igual à do PS5, app desktop Electron só para PC, controles dinâmicos das suas imagens + 14 modelos 3D interativos, assistente de instalação, biblioteca, BIOS BYOB, consoles e cores, saves e EmulAI local. Sem BIOS/ROM embutidas.">
 <style>
-/* Fonte: "Nokia Pure Headline" em TODOS os elementos.
-   A Nokia Pure Headline oficial é proprietária (Nokia); os arquivos embutidos
-   em assets/fonts/ são a aproximação livre mais fiel disponível (Fira Sans,
-   humanista, SIL OFL 1.1 — licença junto), nomeada na pilha como
-   "Nokia Pure Headline". Não é a fonte oficial exata. */
-@font-face{font-family:"Nokia Pure Headline";src:url(assets/fonts/nokia-pure-headline-aprox-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Nokia Pure Headline";src:url(assets/fonts/nokia-pure-headline-aprox-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:"Nokia Pure Headline";src:url(assets/fonts/nokia-pure-headline-aprox-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Nokia Pure Headline";src:url(assets/fonts/nokia-pure-headline-aprox-800.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
-:root{--font:"Nokia Pure Headline","Fira Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--violet:#7c3aed;--violet2:#a855f7;--bg:#0d0718;--bg2:#170b2e;--text:#eef3ff;--muted:#9aa8c4;--accent:#a6ff5e;--accent2:#57c8ff;--danger:#ff6473;--warn:#ffc24d;--ok:#58d977;
+/* Fonte: Open Sans oficial (SIL OFL 1.1) em TODOS os elementos — spec do
+   CSS PS5 do W3 (4.1.0). Até a 4.0.0 era a aproximação Nokia Pure Headline
+   (Fira Sans), pois a oficial é proprietária da Nokia. */
+@font-face{font-family:"Open Sans";src:url(assets/fonts/open-sans-300.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(assets/fonts/open-sans-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(assets/fonts/open-sans-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(assets/fonts/open-sans-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root{--font:"Open Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--violet:#7c3aed;--violet2:#a855f7;--bg:#0d0718;--bg2:#170b2e;--text:#eef3ff;--muted:#9aa8c4;--accent:#a6ff5e;--accent2:#57c8ff;--danger:#ff6473;--warn:#ffc24d;--ok:#58d977;
 --glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.11);--border:rgba(255,255,255,.16);--shadow:0 18px 50px rgba(0,0,0,.45);--radius:22px}
 html[data-theme=light]{--bg:#eef2f9;--bg2:#e2eaf6;--text:#14203a;--muted:#5b6b8c;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.75);--border:rgba(20,40,80,.16);--shadow:0 18px 44px rgba(50,80,140,.18)}
 *{box-sizing:border-box}html,body{margin:0;padding:0}body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
@@ -417,6 +415,153 @@ table{display:block;overflow-x:auto;max-width:100%}
 @media(prefers-reduced-motion:reduce){
  #splash .splash-logo,#splash .splash-name{animation:none!important;opacity:1}
 }
+
+/* ===== W3Labs-EmulAI 4.1.0 "PS5" — spec do CSS do W3 (Figma 1920x1075) =====
+   Discover/Moving Out/Home/Apex/Rocket League: fundo tela cheia + overlay
+   linear-gradient 66-68deg rgba(0,0,0,.45-.49)->transparente (jogo: .25),
+   abas 36px semibold #FBFBFB / light #BFBFBF ls .005em, avatar 53px ponto
+   #1AFF84, relogio light 36px, tiles 106x106 gap10 radius16 #000016/.7,
+   selecionado 181x179 radius32, titulo light 72px ls -.045em, pilulas
+   h78 radius61 rgba(104,104,104,.5)/rgba(0,0,0,.14) texto 36 semibold,
+   botao ... 84x78, blocos 257x128 drop-shadow 0 4px 10px rgba(0,0,0,.25),
+   cards rgba(0,0,0,.75/.43), Open Sans 300/400/600/700. Escala fluida PC. */
+:root{--ps5pad:clamp(22px,4.7vw,90px);--bgA:#2a1454;--bgB:#12082b;--bgC:#6d28d9;
+ --glass:rgba(0,0,0,.43);--glass2:rgba(104,104,104,.5);--border:rgba(255,255,255,.16);
+ --text:#fff;--muted:rgba(255,255,255,.72);--radius:24px;--shadow:0 4px 10px rgba(0,0,0,.25)}
+html[data-theme=light]{--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.72);
+ --border:rgba(10,20,50,.16);--text:#10182e;--muted:rgba(16,24,46,.68)}
+body{background:#05030f}
+.aurora{inset:0;opacity:1;animation:none;transition:background .7s ease;
+ background:
+  linear-gradient(67.07deg,rgba(0,0,0,.49) 40.97%,rgba(0,0,0,0) 100.59%),
+  radial-gradient(90% 90% at 85% 8%,var(--bgC) 0%,transparent 55%),
+  radial-gradient(80% 80% at 8% 95%,var(--bgA) 0%,transparent 60%),
+  linear-gradient(140deg,var(--bgA),var(--bgB) 70%)}
+html[data-theme=light] .aurora{background:
+  linear-gradient(67.07deg,rgba(255,255,255,.35) 40.97%,rgba(255,255,255,0) 100.59%),
+  radial-gradient(90% 90% at 85% 8%,var(--bgC) 0%,transparent 55%),
+  linear-gradient(140deg,#dfe8fb,#f4f7ff 70%)}
+#app{grid-template-columns:1fr}
+#rail{display:none}
+main{padding:0 var(--ps5pad) 130px;max-width:100%}
+#topbar{position:sticky;top:0;z-index:40;background:transparent;border:0;box-shadow:none;
+ backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;
+ padding:clamp(18px,1.8vw,34px) 0 10px;margin:0 0 6px;gap:clamp(14px,2vw,38px);flex-wrap:nowrap}
+#topbar .brand-logo{width:clamp(38px,2.8vw,53px);height:clamp(38px,2.8vw,53px);border-radius:14px}
+#topbar h1,#topbar .sub{display:none}
+#ps5Tabs{display:flex;gap:clamp(14px,1.7vw,34px);align-items:baseline;min-width:0;overflow-x:auto;scrollbar-width:none}
+#ps5Tabs::-webkit-scrollbar{display:none}
+.ps5-tab{background:none;border:0;cursor:pointer;padding:2px 0;white-space:nowrap;
+ font:300 clamp(16px,1.4vw,27px)/1.36 var(--font);letter-spacing:.005em;color:#bfbfbf;transition:color .25s}
+.ps5-tab:hover{color:#fff}
+.ps5-tab.active{font-weight:600;color:#fbfbfb}
+html[data-theme=light] .ps5-tab{color:rgba(16,24,46,.55)}
+html[data-theme=light] .ps5-tab.active{color:#10182e}
+.ps5-top-right{margin-left:auto;display:flex;align-items:center;gap:clamp(12px,1.6vw,30px);flex:none}
+.ps5-icon{background:none;border:0;color:#fff;cursor:pointer;padding:4px;display:grid;place-items:center;border-radius:50%}
+.ps5-icon svg{width:clamp(22px,1.8vw,34px);height:clamp(22px,1.8vw,34px);fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.ps5-icon:hover{transform:scale(1.12)}
+html[data-theme=light] .ps5-icon svg{fill:#10182e}
+.ps5-avatar{position:relative;width:clamp(38px,2.76vw,53px);height:clamp(38px,2.76vw,53px);flex:none;cursor:pointer;background:none;border:0;padding:0}
+.ps5-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.ps5-avatar i{position:absolute;right:1.89%;bottom:1.89%;width:26.4%;height:26.4%;border-radius:50%;
+ background:#1aff84;box-shadow:0 1px 1px #6734a1}
+#ps5Clock{font:300 clamp(20px,1.875vw,36px)/1.36 var(--font);color:#fff;letter-spacing:.005em;white-space:nowrap}
+html[data-theme=light] #ps5Clock{color:#10182e}
+#topbar .pill{font-size:11px;padding:5px 10px}
+#topbar .pill{display:none}
+.glass{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);
+ box-shadow:var(--shadow);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+.card{border-radius:var(--radius)}
+.page-head{margin:26px 0 18px}
+.page-head h2{font-weight:300;font-size:clamp(30px,2.6vw,50px);letter-spacing:-.045em}
+.page-head p{font-weight:300;font-size:clamp(14px,.95vw,18px);color:var(--muted)}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.02em}
+.btn{border-radius:61px;background:rgba(104,104,104,.5);border:1px solid transparent;color:#fff;
+ font-weight:600;padding:12px 26px;backdrop-filter:blur(10px)}
+.btn:hover{background:rgba(140,140,140,.55);transform:translateY(-1px)}
+.btn.primary{background:#fff;color:#000}
+.btn.primary:hover{background:#e8e8e8}
+.btn.small{padding:9px 20px;border-radius:61px}
+.btn:focus-visible,.chip:focus-visible,.ps5-tab:focus-visible,.ps5-tile:focus-visible,.ps5-pill:focus-visible{outline:3px solid #fff;outline-offset:3px}
+html[data-theme=light] .btn{color:#10182e;background:rgba(255,255,255,.65)}
+html[data-theme=light] .btn.primary{background:#10182e;color:#fff}
+.chip{border-radius:61px;background:rgba(0,0,0,.14);color:var(--muted);font-weight:600;padding:9px 20px}
+.chip.active{background:#fff;color:#000;border-color:#fff}
+input[type=search],input[type=text],input[type=number],input[type=password],select,textarea{
+ background:rgba(0,0,0,.43);border:1px solid var(--border);border-radius:61px;color:var(--text);font-weight:300;padding:12px 22px}
+select{border-radius:16px}textarea{border-radius:20px}
+html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:rgba(255,255,255,.7)}
+input:focus,select:focus,textarea:focus{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+#dropZone,.wiz-drop{border-radius:32px;background:rgba(0,0,0,.25)}
+.muted{font-weight:300}
+.badge{border-radius:61px;font-weight:600}
+/* heroi PS5 */
+.ps5-hero{padding:clamp(6px,1vw,18px) 0 8px}
+.ps5-tiles{display:flex;gap:10px;align-items:flex-start;overflow-x:auto;padding:14px 6px 18px;scrollbar-width:none}
+.ps5-tiles::-webkit-scrollbar{display:none}
+.ps5-tile{flex:none;width:clamp(74px,5.52vw,106px);height:clamp(74px,5.52vw,106px);border:0;cursor:pointer;
+ border-radius:16px;position:relative;overflow:hidden;padding:0;color:#fff;
+ background:rgba(0,0,22,.7);transition:width .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1),border-radius .45s,box-shadow .3s}
+.ps5-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ps5-tile .ps5-tile-art{position:absolute;inset:0;display:grid;place-items:center;padding:9%}
+.ps5-tile .ps5-tile-art img{position:static;width:100%;height:100%;object-fit:contain}
+.ps5-tile .ps5-tile-name{position:absolute;left:8px;right:8px;bottom:7px;font:600 11px/1.25 var(--font);
+ text-shadow:0 1px 6px rgba(0,0,0,.9);text-align:left;display:none}
+.ps5-tile.sel{width:clamp(128px,9.43vw,181px);height:clamp(126px,9.32vw,179px);border-radius:32px;
+ box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 3px #fff}
+.ps5-tile.sel .ps5-tile-name{display:block;font-size:13px}
+.ps5-tile:hover{box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.ps5-sel-name{font:300 clamp(20px,1.875vw,36px)/1.36 var(--font);letter-spacing:-.045em;color:#fff;margin:2px 0 0 6px}
+html[data-theme=light] .ps5-sel-name{color:#10182e}
+.ps5-hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-top:clamp(14px,2.4vw,44px)}
+.ps5-hero-title{font:300 clamp(40px,3.75vw,72px)/1.36 var(--font);letter-spacing:-.045em;color:#fff;margin:0;max-width:16ch}
+html[data-theme=light] .ps5-hero-title{color:#10182e}
+.ps5-hero-sub{font:300 clamp(17px,1.4vw,27px)/1.45 var(--font);letter-spacing:-.02em;color:rgba(255,255,255,.85);margin:8px 0 0;max-width:62ch}
+html[data-theme=light] .ps5-hero-sub{color:rgba(16,24,46,.75)}
+.ps5-actions{display:flex;gap:16px;align-items:center;margin-top:clamp(16px,2vw,36px);flex-wrap:wrap}
+.ps5-pill{height:clamp(52px,4.06vw,78px);min-width:clamp(190px,19.3vw,371px);border-radius:61px;border:0;cursor:pointer;
+ background:rgba(104,104,104,.5);color:#fff;font:600 clamp(18px,1.875vw,36px)/1 var(--font);letter-spacing:.005em;
+ display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:0 34px;backdrop-filter:blur(8px);transition:transform .25s,background .25s}
+.ps5-pill:hover{background:rgba(150,150,150,.55);transform:scale(1.03)}
+.ps5-pill.white{background:#fff;color:#000}
+.ps5-pill svg{width:1em;height:1em;fill:currentColor}
+.ps5-more{width:clamp(58px,4.38vw,84px);height:clamp(52px,4.06vw,78px);border-radius:50%;border:0;cursor:pointer;
+ background:rgba(0,0,0,.14);color:#fff;font:600 clamp(20px,1.6vw,30px) var(--font);letter-spacing:2px;backdrop-filter:blur(8px)}
+.ps5-more:hover{background:rgba(104,104,104,.5);transform:scale(1.05)}
+.ps5-info{background:rgba(0,0,0,.75);border-radius:8px;padding:20px 24px;min-width:min(370px,88vw);color:#fff}
+.ps5-info .k{font:300 18px/1.4 var(--font);letter-spacing:.005em;color:rgba(255,255,255,.8)}
+.ps5-info .v{font:600 30px/1.36 var(--font);letter-spacing:-.045em}
+.ps5-info .row2{display:flex;gap:34px;flex-wrap:wrap;margin-top:8px}
+html[data-theme=light] .ps5-info{background:rgba(255,255,255,.75);color:#10182e}
+html[data-theme=light] .ps5-info .k{color:rgba(16,24,46,.7)}
+.ps5-must{font:400 clamp(22px,1.875vw,36px)/1.36 var(--font);letter-spacing:-.045em;color:#fff;margin:clamp(26px,3.4vw,64px) 0 14px}
+html[data-theme=light] .ps5-must{color:#10182e}
+.ps5-blocks{display:flex;gap:24px;overflow-x:auto;padding:6px 4px 20px;scrollbar-width:none}
+.ps5-blocks::-webkit-scrollbar{display:none}
+.ps5-block{flex:none;width:clamp(190px,13.4vw,257px);height:clamp(96px,6.67vw,128px);border:0;cursor:pointer;
+ border-radius:16px;position:relative;overflow:hidden;color:#fff;text-align:left;padding:16px;
+ filter:drop-shadow(0 4px 10px rgba(0,0,0,.25));transition:transform .3s,box-shadow .3s;font-family:var(--font)}
+.ps5-block:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 0 0 3px #fff}
+.ps5-block b{display:block;font:600 clamp(15px,1.05vw,20px)/1.3 var(--font);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.ps5-block span{font:300 13px/1.4 var(--font);color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.ps5-block img{position:absolute;right:12px;bottom:10px;width:52px;height:52px;object-fit:contain;opacity:.95}
+/* telas internas no mesmo visual */
+#iaPanel{background:rgba(0,0,0,.75);border-radius:32px}
+html[data-theme=light] #iaPanel{background:rgba(255,255,255,.88)}
+#wizardBox,#modalBox{background:rgba(0,0,0,.72);border-radius:32px}
+html[data-theme=light] #wizardBox,html[data-theme=light] #modalBox{background:rgba(255,255,255,.92)}
+.wiz-head h2{font-weight:300;letter-spacing:-.045em}
+.ctl-model{border-radius:16px;background:rgba(0,0,22,.7)}
+.ctl-model.active{outline:3px solid #fff;background:rgba(0,0,22,.85)}
+#ctlStage{background:rgba(0,0,0,.25)}
+.showcase{border-radius:32px;background:rgba(0,0,0,.43)}
+.game-card,.console-card,.bios-card,.emu-card{border-radius:24px}
+.seg{border-radius:61px;background:rgba(0,0,0,.25)}
+.seg button{border-radius:61px;font-weight:600}
+#toast{border-radius:61px;background:rgba(0,0,0,.8)}
+@media(max-width:1180px){.ps5-pill{min-width:170px}}
+
 </style>
 </head>
 <body>
@@ -432,12 +577,12 @@ table{display:block;overflow-x:auto;max-width:100%}
   <div class="logo" title="W3Labs Gaming"><img src="assets/logos/w3labs-gaming.webp" alt="Logo W3Labs Gaming"></div>
   <div id="railBtns"></div>
   <div class="spacer"></div>
-  <div class="ver">V4.0.0</div>
+  <div class="ver">V4.1.0</div>
  </nav>
  <main>
   <header id="topbar" class="glass">
-   <img class="brand-logo" src="assets/logos/w3labs-gaming.webp" alt="Logo W3Labs Gaming"><div><h1>W3Labs-<span>EmulAI</span> <span class="ver-pill">4.0.0</span> <span class="gaming-badge">GAMING</span></h1><div class="sub">Biblioteca · BIOS BYOB · Consoles &amp; Cores · Emuladores · Controles Dinâmicos + 3D · Saves · EmulAI UnoRouter · só para PC</div></div>
-   <div class="grow"></div>
+   <img class="brand-logo" src="assets/logos/w3labs-gaming.webp" alt="Logo W3Labs Gaming"><div><h1>W3Labs-<span>EmulAI</span> <span class="ver-pill">4.1.0</span> <span class="gaming-badge">GAMING</span></h1><div class="sub">Biblioteca · BIOS BYOB · Consoles &amp; Cores · Emuladores · Controles Dinâmicos + 3D · Saves · EmulAI UnoRouter · só para PC</div></div>
+   <nav id="ps5Tabs" aria-label="Áreas do EmulAI"></nav><div class="grow"></div><div class="ps5-top-right"><button class="ps5-icon" id="ps5Search" title="Buscar" aria-label="Buscar"></button><button class="ps5-icon" id="ps5Gear" title="Ajustes" aria-label="Ajustes"></button><button class="ps5-avatar" id="ps5Avatar" title="W3Labs Gaming — perfil e ajustes" aria-label="Perfil W3Labs Gaming"><img src="assets/logos/w3labs-gaming.webp" alt="Avatar W3Labs Gaming"><i></i></button><span id="ps5Clock" aria-label="Relógio">--:--</span></div>
    <span class="pill" id="biosPill"><span class="dot"></span><span id="biosPillTxt">BIOS: —</span></span>
    <span class="pill" id="padPill">Controle: teclado</span>
    <span class="pill" id="electronPill" hidden>Electron</span>
@@ -481,7 +626,7 @@ const ELECTRON=(typeof window!=="undefined"&&window.w3Electron&&window.w3Electro
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MD_ICONS={"settings": "M433-80q-27 0-46.5-18T363-142l-9-66q-13-5-24.5-12T307-235l-62 26q-25 11-50 2t-39-32l-47-82q-14-23-8-49t27-43l53-40q-1-7-1-13.5v-27q0-6.5 1-13.5l-53-40q-21-17-27-43t8-49l47-82q14-23 39-32t50 2l62 26q11-8 23-15t24-12l9-66q4-26 23.5-44t46.5-18h94q27 0 46.5 18t23.5 44l9 66q13 5 24.5 12t22.5 15l62-26q25-11 50-2t39 32l47 82q14 23 8 49t-27 43l-53 40q1 7 1 13.5v27q0 6.5-2 13.5l53 40q21 17 27 43t-8 49l-48 82q-14 23-39 32t-50-2l-60-26q-11 8-23 15t-24 12l-9 66q-4 26-23.5 44T527-80h-94Zm7-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-140Z", "dark_mode": "M480-120q-151 0-255.5-104.5T120-480q0-138 90-239.5T440-838q13-2 23 3.5t16 14.5q6 9 6.5 21t-7.5 23q-17 26-25.5 55t-8.5 61q0 90 63 153t153 63q31 0 61.5-9t54.5-25q11-7 22.5-6.5T819-479q10 5 15.5 15t3.5 24q-14 138-117.5 229T480-120Zm0-80q88 0 158-48.5T740-375q-20 5-40 8t-40 3q-123 0-209.5-86.5T364-660q0-20 3-40t8-40q-78 32-126.5 102T200-480q0 116 82 198t198 82Zm-10-270Z", "light_mode": "M565-395q35-35 35-85t-35-85q-35-35-85-35t-85 35q-35 35-35 85t35 85q35 35 85 35t85-35Zm-226.5 56.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM80-440q-17 0-28.5-11.5T40-480q0-17 11.5-28.5T80-520h80q17 0 28.5 11.5T200-480q0 17-11.5 28.5T160-440H80Zm720 0q-17 0-28.5-11.5T760-480q0-17 11.5-28.5T800-520h80q17 0 28.5 11.5T920-480q0 17-11.5 28.5T880-440h-80ZM451.5-771.5Q440-783 440-800v-80q0-17 11.5-28.5T480-920q17 0 28.5 11.5T520-880v80q0 17-11.5 28.5T480-760q-17 0-28.5-11.5Zm0 720Q440-63 440-80v-80q0-17 11.5-28.5T480-200q17 0 28.5 11.5T520-160v80q0 17-11.5 28.5T480-40q-17 0-28.5-11.5ZM226-678l-43-42q-12-11-11.5-28t11.5-29q12-12 29-12t28 12l42 43q11 12 11 28t-11 28q-11 12-27.5 11.5T226-678Zm494 495-42-43q-11-12-11-28.5t11-27.5q11-12 27.5-11.5T734-282l43 42q12 11 11.5 28T777-183q-12 12-29 12t-28-12Zm-42-495q-12-11-11.5-27.5T678-734l42-43q11-12 28-11.5t29 11.5q12 12 12 29t-12 28l-43 42q-12 11-28 11t-28-11ZM183-183q-12-12-12-29t12-28l43-42q12-11 28.5-11t27.5 11q12 11 11.5 27.5T282-226l-42 43q-11 12-28 11.5T183-183Zm297-297Z", "info": "M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z", "upload": "M240-160q-33 0-56.5-23.5T160-240v-80q0-17 11.5-28.5T200-360q17 0 28.5 11.5T240-320v80h480v-80q0-17 11.5-28.5T760-360q17 0 28.5 11.5T800-320v80q0 33-23.5 56.5T720-160H240Zm200-486-75 75q-12 12-28.5 11.5T308-572q-11-12-11.5-28t11.5-28l144-144q6-6 13-8.5t15-2.5q8 0 15 2.5t13 8.5l144 144q12 12 11.5 28T652-572q-12 12-28.5 12.5T595-571l-75-75v286q0 17-11.5 28.5T480-320q-17 0-28.5-11.5T440-360v-286Z", "build": "M360-360q-100 0-170-70t-70-170q0-20 3-40t11-38q5-10 12.5-15t16.5-7q9-2 18.5.5T199-689l105 105 72-72-105-105q-8-8-10.5-17.5T260-797q2-9 7-16.5t15-12.5q18-8 38-11t40-3q100 0 170 70t70 170q0 23-4 43.5T584-516l202 200q29 29 29 71t-29 71q-29 29-71 29t-71-30L444-376q-20 8-40.5 12t-43.5 4Zm0-80q26 0 52-8t47-25l243 243q5 5 13.5 4.5T729-231q5-5 5-13.5t-5-13.5L486-500q18-20 26-46.5t8-53.5q0-60-38.5-104.5T386-758l74 74q12 12 12 28t-12 28L332-500q-12 12-28 12t-28-12l-74-74q9 57 53.5 95.5T360-440Zm109-51Z", "library_books": "M440-400h80q17 0 28.5-11.5T560-440q0-17-11.5-28.5T520-480h-80q-17 0-28.5 11.5T400-440q0 17 11.5 28.5T440-400Zm0-120h240q17 0 28.5-11.5T720-560q0-17-11.5-28.5T680-600H440q-17 0-28.5 11.5T400-560q0 17 11.5 28.5T440-520Zm0-120h240q17 0 28.5-11.5T720-680q0-17-11.5-28.5T680-720H440q-17 0-28.5 11.5T400-680q0 17 11.5 28.5T440-640ZM320-240q-33 0-56.5-23.5T240-320v-480q0-33 23.5-56.5T320-880h480q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H320Zm0-80h480v-480H320v480ZM160-80q-33 0-56.5-23.5T80-160v-520q0-17 11.5-28.5T120-720q17 0 28.5 11.5T160-680v520h520q17 0 28.5 11.5T720-120q0 17-11.5 28.5T680-80H160Zm160-720v480-480Z", "grid_view": "M200-520q-33 0-56.5-23.5T120-600v-160q0-33 23.5-56.5T200-840h160q33 0 56.5 23.5T440-760v160q0 33-23.5 56.5T360-520H200Zm0 400q-33 0-56.5-23.5T120-200v-160q0-33 23.5-56.5T200-440h160q33 0 56.5 23.5T440-360v160q0 33-23.5 56.5T360-120H200Zm400-400q-33 0-56.5-23.5T520-600v-160q0-33 23.5-56.5T600-840h160q33 0 56.5 23.5T840-760v160q0 33-23.5 56.5T760-520H600Zm0 400q-33 0-56.5-23.5T520-200v-160q0-33 23.5-56.5T600-440h160q33 0 56.5 23.5T840-360v160q0 33-23.5 56.5T760-120H600ZM200-600h160v-160H200v160Zm400 0h160v-160H600v160Zm0 400h160v-160H600v160Zm-400 0h160v-160H200v160Zm400-400Zm0 240Zm-240 0Zm0-240Z", "sports_esports": "M182-200q-51 0-79-35.5T82-322l42-300q9-60 53.5-99T282-760h396q60 0 104.5 39t53.5 99l42 300q7 51-21 86.5T778-200q-21 0-39-7.5T706-230l-90-90H344l-90 90q-15 15-33 22.5t-39 7.5Zm16-86 114-114h336l114 114q2 2 16 6 11 0 17.5-6.5T800-304l-44-308q-4-29-26-48.5T678-680H282q-30 0-52 19.5T204-612l-44 308q-2 11 4.5 17.5T182-280q2 0 16-6Zm510.5-165.5Q720-463 720-480t-11.5-28.5Q697-520 680-520t-28.5 11.5Q640-497 640-480t11.5 28.5Q663-440 680-440t28.5-11.5Zm-80-120Q640-583 640-600t-11.5-28.5Q617-640 600-640t-28.5 11.5Q560-617 560-600t11.5 28.5Q583-560 600-560t28.5-11.5ZM480-480Zm-170-30v40q0 13 8.5 21.5T340-440q13 0 21.5-8.5T370-470v-40h40q13 0 21.5-8.5T440-540q0-13-8.5-21.5T410-570h-40v-40q0-13-8.5-21.5T340-640q-13 0-21.5 8.5T310-610v40h-40q-13 0-21.5 8.5T240-540q0 13 8.5 21.5T270-510h40Z", "lightbulb": "M423.5-103.5Q400-127 400-160h160q0 33-23.5 56.5T480-80q-33 0-56.5-23.5ZM360-200q-17 0-28.5-11.5T320-240q0-17 11.5-28.5T360-280h240q17 0 28.5 11.5T640-240q0 17-11.5 28.5T600-200H360Zm-30-120q-69-41-109.5-110T180-580q0-125 87.5-212.5T480-880q125 0 212.5 87.5T780-580q0 81-40.5 150T630-320H330Zm24-80h252q45-32 69.5-79T700-580q0-92-64-156t-156-64q-92 0-156 64t-64 156q0 54 24.5 101t69.5 79Zm126 0Z", "vibration": "M320-120q-33 0-56.5-23.5T240-200v-560q0-33 23.5-56.5T320-840h320q33 0 56.5 23.5T720-760v560q0 33-23.5 56.5T640-120H320Zm320-80v-560H320v560h320ZM508.5-651.5Q520-663 520-680t-11.5-28.5Q497-720 480-720t-28.5 11.5Q440-697 440-680t11.5 28.5Q463-640 480-640t28.5-11.5ZM0-400v-160q0-17 11.5-28.5T40-600q17 0 28.5 11.5T80-560v160q0 17-11.5 28.5T40-360q-17 0-28.5-11.5T0-400Zm120 80v-320q0-17 11.5-28.5T160-680q17 0 28.5 11.5T200-640v320q0 17-11.5 28.5T160-280q-17 0-28.5-11.5T120-320Zm760-80v-160q0-17 11.5-28.5T920-600q17 0 28.5 11.5T960-560v160q0 17-11.5 28.5T920-360q-17 0-28.5-11.5T880-400Zm-120 80v-320q0-17 11.5-28.5T800-680q17 0 28.5 11.5T840-640v320q0 17-11.5 28.5T800-280q-17 0-28.5-11.5T760-320ZM320-200v-560 560Z", "play_arrow": "M320-273v-414q0-17 12-28.5t28-11.5q5 0 10.5 1.5T381-721l326 207q9 6 13.5 15t4.5 19q0 10-4.5 19T707-446L381-239q-5 3-10.5 4.5T360-233q-16 0-28-11.5T320-273Zm80-207Zm0 134 210-134-210-134v268Z", "favorite": "M451.5-152q-14.5-5-25.5-16l-69-63q-106-97-191.5-192.5T80-634q0-94 63-157t157-63q53 0 100 22.5t80 61.5q33-39 80-61.5T660-854q94 0 157 63t63 157q0 115-85 211T602-230l-68 62q-11 11-25.5 16t-28.5 5q-14 0-28.5-5ZM442-690q-29-41-62-62.5T300-774q-60 0-100 40t-40 100q0 52 37 110.5T285.5-410q51.5 55 106 103t88.5 79q34-31 88.5-79t106-103Q726-465 763-523.5T800-634q0-60-40-100t-100-40q-47 0-80 21.5T518-690q-7 10-17 15t-21 5q-11 0-21-5t-17-15Zm38 189Z", "close": "M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z", "add": "M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z"};
 const icon=(n,sz)=>`<svg viewBox="0 -960 960 960" ${sz?`width="${sz}" height="${sz}"`:''} aria-hidden="true"><path d="${MD_ICONS[n]||MD_ICONS.info}"/></svg>`;
-const VECTORS={};/* 4.0.0: controles são modelos 3D (js/controllers3d.js) */
+const VECTORS={};/* 4.1.0: controles são modelos 3D (js/controllers3d.js) */
 const LOGOS={};
 const logoSrc=id=>LOGOS[id]||("assets/logos/"+id+".svg");
 /* Logos oficiais de fabricante (imagens do W3, otimizadas em WebP).
@@ -736,6 +881,7 @@ function updateBiosPill(){
 /* ============ NAVEGAÇÃO ============ */
 const VIEWS=[["biblioteca","Biblioteca","library_books"],["bios","BIOS","build"],["consoles","Consoles","grid_view"],["emuladores","Emuladores","download"],
  ["controles","Controles","sports_esports"],["saves","Saves","save"],["config","Ajustes","settings"]];
+MD_ICONS.search=MD_ICONS.search||"M784-120 532-372q-30 24-69 38t-83 14q-116 0-198-82t-82-198q0-116 82-198t198-82q116 0 198 82t82 198q0 44-14 83t-38 69l252 252-56 56ZM380-400q83 0 141.5-58.5T580-600q0-83-58.5-141.5T380-800q-83 0-141.5 58.5T180-600q0 83 58.5 141.5T380-400Z";
 MD_ICONS.download=MD_ICONS.download||"M480-320 280-520l56-56 104 104v-328h80v328l104-104 56 56-200 200Zm-240 160q-33 0-56.5-23.5T160-240v-80q0-33 23.5-56.5T240-400h80v80h-80v80h480v-80h-80v-80h80q33 0 56.5 23.5T800-320v80q0 33-23.5 56.5T720-160H240Z";
 MD_ICONS.save=MD_ICONS.save||"M200-160q-17 0-28.5-11.5T160-200v-560q0-17 11.5-28.5T200-800h440l160 160v440q0 17-11.5 28.5T760-160H200Zm40-80h480v-400H640v-120H240v520Zm120-80h240q17 0 28.5-11.5T640-360v-80q0-17-11.5-28.5T600-480H360q-17 0-28.5 11.5T320-440v80q0 17 11.5 28.5T360-320Zm0-80h240v-80H360v80Zm-120 160v-520 520Z";
 let currentView="biblioteca";
@@ -745,6 +891,7 @@ function go(view){
  currentView=view;
  $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));
  $$(".rail-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+ if(typeof ps5SyncTabs==="function")ps5SyncTabs();
  ({biblioteca:renderLibrary,bios:renderBios,consoles:renderConsoles,emuladores:renderEmulators,controles:renderControls,saves:renderSaves,config:renderConfig}[view]||(()=>{}))();
  window.scrollTo({top:0,behavior:"smooth"});
  if(location.hash!=="#"+view)history.replaceState(null,"","#"+view);
@@ -797,7 +944,7 @@ function renderLibrary(){
  if(libMaker!=="todos")games=games.filter(g=>{const mk=makerForConsole(consoleById(g.platform));return mk&&mk.id===libMaker});
  if(libSearch)games=games.filter(g=>g.name.toLowerCase().includes(libSearch.toLowerCase()));
  const platforms=[...new Set(S.library.map(g=>g.platform))];
- el.innerHTML=`
+ el.innerHTML=`${ps5LibraryHero()}
  <div class="page-head"><h2>Biblioteca</h2>
   <input type="search" id="libSearch" placeholder="Buscar jogo..." value="${esc(libSearch)}" style="flex:1;min-width:200px">
   <button class="btn primary" id="btnImportRoms">${icon("add")} Importar ROMs</button>
@@ -825,7 +972,7 @@ function renderLibrary(){
  $$("#view-biblioteca .game-card").forEach(c=>{c.onclick=()=>openGameDetail(c.dataset.game);
   c.onmousemove=e=>{const r=c.getBoundingClientRect();c.style.transform=`translateY(-5px) rotateX(${((e.clientY-r.top)/r.height-.5)*-5}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*6}deg)`};
   c.onmouseleave=()=>c.style.transform=""});
- wireShowcase();
+ wireShowcase();ps5WireLibrary();
  const dz=$("#dropZone");
  dz.ondragover=e=>{e.preventDefault();dz.classList.add("over")};
  dz.ondragleave=()=>dz.classList.remove("over");
@@ -958,8 +1105,8 @@ function paintScene(ctx,W,H,st){
  const sw=Math.sin(t*9)*16;
  ctx.beginPath();ctx.moveTo(x-20,y-22);ctx.lineTo(x-40,y+2+sw*0.4);ctx.moveTo(x+20,y-22);ctx.lineTo(x+40,y+2-sw*0.4);ctx.stroke();
  ctx.strokeStyle="#2b3550";ctx.beginPath();ctx.moveTo(x-13,y+14);ctx.lineTo(x-16+sw,y+44);ctx.moveTo(x+13,y+14);ctx.lineTo(x+16-sw,y+44);ctx.stroke();
- ctx.fillStyle="#fff";ctx.font="800 25px 'Nokia Pure Headline',Arial";ctx.fillText("W3Labs-EmulAI · cena de teste",26,42);
- ctx.font="600 16px 'Nokia Pure Headline',Arial";ctx.fillStyle="rgba(255,255,255,.75)";
+ ctx.fillStyle="#fff";ctx.font="800 25px 'Open Sans',Arial";ctx.fillText("W3Labs-EmulAI · cena de teste",26,42);
+ ctx.font="600 16px 'Open Sans',Arial";ctx.fillStyle="rgba(255,255,255,.75)";
  ctx.fillText(st?`${st.console.name} · ${st.speed}x · disco ${st.disc}/${st.discs}${st.rewind?" · REWIND":""}`:"Prévia de shader",26,68);
  applyShader(ctx,W,H,st?st.shader:S.shader);
 }
@@ -1052,7 +1199,7 @@ function renderConsoles(){
  const el=$("#view-consoles");
  let list=CONSOLES.filter(c=>(consoleMaker==="todos"||c.maker===consoleMaker)&&
   (c.name+" "+c.maker+" "+c.cores.join(" ")).toLowerCase().includes(consoleSearch.toLowerCase()));
- el.innerHTML=`
+ el.innerHTML=`${ps5ConsolesHero(list)}
  <div class="page-head"><h2>Consoles &amp; Cores</h2>
   <input type="search" id="consoleSearch" placeholder="Buscar console, fabricante ou core..." value="${esc(consoleSearch)}" style="flex:1;min-width:200px">
   <p>24 sistemas, cores Libretro/standalone indicados (nenhum core embutido). Troque o core de cada console — a escolha fica salva e vale para os jogos da biblioteca.</p></div>
@@ -1080,6 +1227,7 @@ function renderConsoles(){
  $$("#view-consoles [data-consolebios]").forEach(b=>b.onclick=()=>go("bios"));
  $$("#view-consoles [data-consoleemu]").forEach(b=>b.onclick=()=>{const id=b.dataset.consoleemu;
   if(EMU.installed[id])openEmulatorUI(id);else installEmulatorUI(id)});
+ ps5WireConsoles();
 }
 
 
@@ -1149,7 +1297,7 @@ function emuCardHtml(emu){
 }
 function renderEmulators(){
  const el=$("#view-emuladores");
- el.innerHTML=`
+ el.innerHTML=`${ps5EmulatorsHero()}
  <div class="page-head"><h2>Emuladores</h2>
   <button class="btn" id="btnEmuCheck">${icon("download")} Verificar atualizações</button>
   <p>Download automático dos emuladores oficiais de <b>PS2 (PCSX2)</b>, <b>PS3 (RPCS3)</b> e <b>Xbox 360 (Xenia)</b>,
@@ -1161,7 +1309,7 @@ function renderEmulators(){
   na fonte oficial, baixa com progresso e extrai o pacote. 3. Clique em <b>Abrir</b> para executar o emulador.
   <b>Atualizar</b> compara com a última release oficial; <b>Remover</b> apaga só a pasta daquele emulador.
   Seus jogos e BIOS continuam seus: importe na Biblioteca/BIOS (BYOB).</p></div>`;
- const chk=$("#btnEmuCheck");if(chk)chk.onclick=()=>refreshEmulators(true);
+ const chk=$("#btnEmuCheck");if(chk)chk.onclick=()=>refreshEmulators(true);ps5WireEmulators();
  $$("#view-emuladores [data-emu-install]").forEach(b=>b.onclick=()=>installEmulatorUI(b.dataset.emuInstall));
  $$("#view-emuladores [data-emu-cancel]").forEach(b=>b.onclick=async()=>{if(ELECTRON)await ELECTRON.emulators.cancel(b.dataset.emuCancel);toast("Cancelando download…")});
  $$("#view-emuladores [data-emu-open]").forEach(b=>b.onclick=()=>openEmulatorUI(b.dataset.emuOpen));
@@ -1434,7 +1582,7 @@ function renderControls(){
  if(!CONTROLLERS.some(c=>c.id===S.ctl.model))S.ctl.model="gamesir-cyclone";
  const el=$("#view-controles");const model=CONTROLLERS.find(c=>c.id===S.ctl.model);const p=ctlProfile();
  const noAnalog=S.ctl.model==="ps1-original";const isDyn=model.kind==="dinamico";
- el.innerHTML=`
+ el.innerHTML=`${ps5ControlsHero()}
  <div class="page-head"><h2>Controles Dinâmicos + 3D</h2>
   <span class="pill" id="padStatus">Teclado ativo · conecte um controle USB/Bluetooth</span>
   <p><b>3 dinâmicos das suas imagens</b> (Xbox Preto, DualSense, GameSir Laranja — inclinam com o mouse, flutuam,
@@ -1509,6 +1657,7 @@ function renderControls(){
   </div>
  </div>`;
  $$("#view-controles [data-model]").forEach(m=>{m.onclick=()=>{S.ctl.model=m.dataset.model;saveAll();renderControls();log("INFO_CONTROLLER",`Controle selecionado: ${CONTROLLERS.find(c=>c.id===S.ctl.model).name}`)};
+ ps5WireControls();
   m.onkeydown=e=>{if(e.key==="Enter")m.click()}});
  $$("#profileSeg [data-profile]").forEach(b=>b.onclick=()=>{S.ctl.profile=+b.dataset.profile;saveAll();renderControls();toast("Perfil "+S.ctl.profile+" ativo")});
  $$("#rateSeg [data-rate]").forEach(b=>b.onclick=()=>{p.rate=+b.dataset.rate;saveAll();renderControls();log("INFO_POLLING",`Taxa de relatório: ${p.rate}Hz`)});
@@ -1565,7 +1714,7 @@ function updateCtlReadout(){
  const l=Math.max(ctlState.triggers.lt,ctlState.triggers.l2),r=Math.max(ctlState.triggers.rt,ctlState.triggers.r2);
  $("#readTrig").textContent=`Gatilhos ${Math.round(trigCurveApply(l)*100)}% / ${Math.round(trigCurveApply(r)*100)}%`;
 }
-function wireVector(){/* 4.0.0: interação é no palco 3D */}
+function wireVector(){/* 4.1.0: interação é no palco 3D */}
 function stickOut(v){const p=ctlProfile();const d=p.dead/100,a=p.anti/100;const s=Math.sign(v);const av=Math.abs(v);
  if(av<d)return 0;return s*Math.min(1,a+(av-d)/(1-d||1)*(1-a))}
 function drawStickPlot(){
@@ -1579,7 +1728,7 @@ function drawStickPlot(){
  ctx.stroke();
  const inp=Math.min(1,Math.hypot(...ctlState.axes.ls)),out=stickOut(inp);
  ctx.fillStyle="#57c8ff";ctx.beginPath();ctx.arc(46+inp*(W-66),(H-34)-out*(H-60),7,0,7);ctx.fill();
- ctx.fillStyle="#c9d4ea";ctx.font="700 15px 'Nokia Pure Headline',Arial";
+ ctx.fillStyle="#c9d4ea";ctx.font="700 15px 'Open Sans',Arial";
  ctx.fillText("Entrada →",W-118,H-10);ctx.save();ctx.translate(16,H/2+30);ctx.rotate(-Math.PI/2);ctx.fillText("Saída →",0,0);ctx.restore();
  ctx.fillText(`zona morta ${p.dead}% · anti ${p.anti}%`,52,20);
 }
@@ -1737,7 +1886,7 @@ function renderConfig(){
  const el=$("#view-config");
  el.innerHTML=`
  <div class="page-head"><h2>Configurações &amp; Diagnóstico</h2>
-  <p>W3Labs-EmulAI <b>4.0.0 W3Labs Gaming · Electron 3D</b> · app desktop Electron <b>só para PC</b> (responsivo 1024×640 → ultrawide), download automático de PCSX2/RPCS3/Xenia das fontes oficiais, controles dinâmicos das suas imagens + 14 modelos 3D, assistente de instalação, logos de fabricante, Liquid Glass roxo Gaming, fonte Nokia Pure Headline em tudo. Funciona <b>offline</b> no essencial (a EmulAI online via UnoRouter é opcional, com sua chave):
+  <p>W3Labs-EmulAI <b>4.1.0 W3Labs Gaming · Electron 3D</b> · app desktop Electron <b>só para PC</b> (responsivo 1024×640 → ultrawide), download automático de PCSX2/RPCS3/Xenia das fontes oficiais, controles dinâmicos das suas imagens + 14 modelos 3D, assistente de instalação, logos de fabricante, interface PS5 sobre o roxo Gaming (CSS do W3) com fonte Open Sans em tudo. Funciona <b>offline</b> no essencial (a EmulAI online via UnoRouter é opcional, com sua chave):
   biblioteca, BIOS (só hashes), perfis, saves e logs ficam neste aparelho (localStorage + IndexedDB de metadados).</p></div>
  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
   <div class="card glass"><h3>Aparência</h3>
@@ -1754,7 +1903,7 @@ function renderConfig(){
    <p class="muted">Reabra o passo a passo da primeira abertura (requisitos, pastas, BIOS, jogos, controle e tema) quando quiser — nada é apagado.</p>
    <div class="row"><button class="btn small primary" id="btnWizard">${icon("sports_esports",15)} Assistente de instalação</button></div>
    ${ELECTRON?`<h3 style="margin-top:20px">App Electron</h3>
-   <p class="muted">Rodando no desktop Electron ${esc(ELECTRON.versions&&ELECTRON.versions.electron||"")} · app ${esc(ELECTRON.versions&&ELECTRON.versions.app||"4.0.0")} · ${esc(ELECTRON.platform||"")}.
+   <p class="muted">Rodando no desktop Electron ${esc(ELECTRON.versions&&ELECTRON.versions.electron||"")} · app ${esc(ELECTRON.versions&&ELECTRON.versions.app||"4.1.0")} · ${esc(ELECTRON.platform||"")}.
    Pastas reais de dados e diálogos nativos de importar BIOS/ROMs ativos.</p>
    <div class="row"><button class="btn small" id="btnOpenData">Abrir pasta de dados</button>
    <button class="btn small" id="btnEnsureFolders">Criar pastas de dados</button></div>`:""}
@@ -1779,9 +1928,9 @@ function renderConfig(){
   <div class="card glass"><h3>Sobre &amp; créditos</h3>
    <div class="row" style="margin-bottom:12px;align-items:flex-start"><img class="about-logo" src="${brandLogoSrc()}" alt="Logo W3Labs Gaming">
    <div>${makerLogosRow("md")}<p class="muted" style="margin-top:10px"><span class="gaming-badge">W3LABS GAMING</span></p></div></div>
-   <p class="muted"><b>W3Labs-EmulAI 4.0.0 "W3Labs Gaming · Electron 3D"</b> — W3 Labs.<br>
+   <p class="muted"><b>W3Labs-EmulAI 4.1.0 "PS5"</b> — W3 Labs.<br>
    Logo <b>W3Labs Gaming</b> e imagens dos controles dinâmicos (Xbox Preto, DualSense, GameSir Laranja) fornecidas pelo W3, recortadas do fundo e animadas na interface.<br>
-   Fonte da interface: <b>Nokia Pure Headline</b> em todos os elementos — como a oficial é proprietária da Nokia, os arquivos embutidos são a aproximação livre mais fiel disponível (Fira Sans, SIL OFL), nomeada na pilha como Nokia Pure Headline; não é a fonte oficial exata.<br>
+   Fonte da interface: <b>Open Sans</b> oficial embutida (SIL OFL, pesos 300/400/600/700) em todos os elementos, de acordo com o CSS PS5 do W3 — até a 4.0.0 era a aproximação Nokia Pure Headline.<br>
    BYOB: nenhuma BIOS, ROM, firmware, chave ou link de download acompanha o app; você importa os arquivos do seu próprio console/jogos e a validação é local por hash.<br>
    Cores citados são projetos de terceiros (Libretro/RetroArch, DuckStation, PCSX2, Dolphin, PPSSPP, RPCS3, Flycast, xemu, Xenia, melonDS, mGBA, Snes9x, Mesen, FBNeo/MAME) — instale-os pelos canais oficiais deles.<br>
    Ícones Material Design (Google, Apache-2.0). Motor 3D Three.js (MIT). Badges de console e modelos 3D de controle são arte procedural original W3 Labs.<br>
@@ -1802,7 +1951,7 @@ function renderConfig(){
  const bef=$("#btnEnsureFolders");if(bef)bef.onclick=async()=>{await ELECTRON.ensureDataFolders();toast("✓ Pastas de dados prontas")};
  $("#btnExportLog").onclick=()=>{download("emulai-log.json",JSON.stringify(S.logs,null,2));toast("Log exportado")};
  $("#btnClearLog").onclick=()=>{S.logs=[];saveAll();renderConfigLogs();toast("Logs limpos")};
- $("#btnExportAll").onclick=()=>{download("emulai-backup.json",JSON.stringify({version:"4.0.0",library:S.library,bios:S.bios,biosPrefs:S.biosPrefs,cores:S.cores,ctl:S.ctl,cheats:S.cheats,memcards:S.memcards},null,2));toast("Backup exportado (sem binários)")};
+ $("#btnExportAll").onclick=()=>{download("emulai-backup.json",JSON.stringify({version:"4.1.0",library:S.library,bios:S.bios,biosPrefs:S.biosPrefs,cores:S.cores,ctl:S.ctl,cheats:S.cheats,memcards:S.memcards},null,2));toast("Backup exportado (sem binários)")};
  $("#btnWipe").onclick=()=>{if(confirm("Apagar biblioteca, registros de BIOS, perfis, saves e logs deste aparelho?")){
   Object.keys(localStorage).filter(k=>k.startsWith("emulai2.")).forEach(k=>localStorage.removeItem(k));location.reload()}};
 }
@@ -1864,7 +2013,7 @@ function iaSystemPrompt(){
  const model=(CONTROLLERS.find(c=>c.id===S.ctl.model)||{}).name||S.ctl.model;
  const ready=BIOS_MANIFEST.systems.filter(x=>biosStatusFor(x.system_id).cls!=="err").length;
  const installed=EMU_CATALOG.filter(e=>EMU.installed[e.id]).map(e=>e.name+" ("+e.consoleName+")");
- return "Você é a EmulAI, assistente da W3 Labs dentro do W3Labs-EmulAI 4.0.0 (app desktop Electron só para PC). "
+ return "Você é a EmulAI, assistente da W3 Labs dentro do W3Labs-EmulAI 4.1.0 (app desktop Electron só para PC). "
  +"Responda em português brasileiro, direto e útil, com Markdown leve quando ajudar. "
  +"Você é especialista em emulação, controles (Xbox, PlayStation, Nintendo, SEGA, GameSir), BIOS no modelo BYOB (o usuário importa arquivos do próprio console; nunca indique download de BIOS, firmware, ROM ou chaves), PCSX2 (PS2), RPCS3 (PS3) e Xenia (Xbox 360). "
  +"Comandos do app (diagnóstico, perfis, luz, baixar emulador) são executados localmente pela interface; se pedirem algo assim, oriente a frase exata. "
@@ -2100,7 +2249,7 @@ async function iaCommand(raw){
  return null; /* pergunta livre -> UnoRouter (ou instrução de configuração) */
 }
 
-/* ============ ASSISTENTE DE INSTALAÇÃO (wizard primeira abertura, 4.0.0) ============ */
+/* ============ ASSISTENTE DE INSTALAÇÃO (wizard primeira abertura, 4.1.0) ============ */
 const WIZ_STEPS=["Boas-vindas","Requisitos","Pastas","BIOS","Jogos","Controle","Tema e concluir"];
 const WIZ_FOLDERS=[
  ["BIOS","Arquivos de BIOS/chaves extraídos dos seus consoles (BYOB). Só hashes ficam registrados no app."],
@@ -2125,19 +2274,19 @@ function openWizard(manual){
 }
 function finishWizard(){
  disposeWiz3d();
- if(wiz.dontShow)store.set("installed3",{at:new Date().toISOString(),version:"4.0.0"});
+ if(wiz.dontShow)store.set("installed3",{at:new Date().toISOString(),version:"4.1.0"});
  $("#wizardBack").classList.remove("open");
  log("INFO_WIZARD_DONE","Assistente de instalação concluído"+(wiz.dontShow?" (não mostrar novamente)":" (mostrar de novo na próxima abertura)"));
- toast("✅ Instalação concluída — bem-vindo ao W3Labs-EmulAI 4.0.0");
+ toast("✅ Instalação concluída — bem-vindo ao W3Labs-EmulAI 4.1.0");
  go(wiz.manual?wiz.returnView:"biblioteca");
 }
 function wizFolders(){return store.get("folders",null)}
 function wizStepHtml(){
  const s=wiz.step;
  if(s===0)return `<div class="wiz-brand"><img src="${brandLogoSrc()}" alt="Logo W3Labs Gaming">
-  <div><h3 style="margin:0">Bem-vindo ao W3Labs-EmulAI 4.0.0 👋</h3>
+  <div><h3 style="margin:0">Bem-vindo ao W3Labs-EmulAI 4.1.0 👋</h3>
   <p style="margin:4px 0"><span class="gaming-badge">W3LABS GAMING</span></p>
-  <p style="margin:0">Identidade <b>W3Labs Gaming</b> · controles dinâmicos das suas imagens + 14 modelos 3D · fonte Nokia Pure Headline em toda a interface.</p></div></div>
+  <p style="margin:0">Identidade <b>W3Labs Gaming</b> · controles dinâmicos das suas imagens + 14 modelos 3D · interface igual à do PS5 com fonte Open Sans em tudo.</p></div></div>
   <p>O hub de emulação da <b>W3 Labs</b>: biblioteca dos seus jogos, gerenciador de BIOS com validação por hash,
   24 consoles e cores indicados, 3 controles <b>dinâmicos</b> das suas imagens (Xbox Preto, DualSense, GameSir Laranja) + 14 <b>totalmente 3D</b> (Xbox, PlayStation, Nintendo, SEGA e GameSir), saves/states, shaders e a <b>EmulAI</b>,
   assistente local no canto inferior direito que executa comandos de verdade no app.</p>
@@ -2151,7 +2300,7 @@ function wizStepHtml(){
   const modern=!!(window.indexedDB&&window.localStorage);
   return `<h3>Requisitos</h3><p>Quase nada — o EmulAI roda offline, direto no navegador ou na janela do Windows.</p>
   <ul class="wiz-check">
-   <li><span class="tick">${modern?"✓":"!"}</span><span><b>App Electron ou navegador moderno.</b> No Windows, o instalador Electron (NSIS/portable) é o app oficial 4.0.0 — sem depender de WebView2. O HTML solto roda em qualquer navegador moderno. ${modern?"Este aparelho passou na checagem (armazenamento local disponível).":"Atenção: armazenamento local indisponível aqui — biblioteca e perfis podem não persistir."}</span></li>
+   <li><span class="tick">${modern?"✓":"!"}</span><span><b>App Electron ou navegador moderno.</b> No Windows, o instalador Electron (NSIS/portable) é o app oficial 4.1.0 — sem depender de WebView2. O HTML solto roda em qualquer navegador moderno. ${modern?"Este aparelho passou na checagem (armazenamento local disponível).":"Atenção: armazenamento local indisponível aqui — biblioteca e perfis podem não persistir."}</span></li>
    <li><span class="tick">✓</span><span><b>Espaço em disco leve.</b> O app em si é um arquivo único; o espaço maior é das suas ROMs/BIOS nas pastas que você organizar. No app ficam só metadados e hashes.</span></li>
    <li><span class="tick">${pad?"✓":"i"}</span><span><b>Controle (opcional).</b> ${pad?"Detectado agora: <b>"+esc(pad.id.slice(0,60))+"</b>.":"Nenhum controle detectado ainda — teclado e toque funcionam; conecte um controle USB/Bluetooth e aperte um botão para o app reconhecer."}</span></li>
    <li><span class="tick warn">!</span><span><b>Aviso do SmartScreen (Windows).</b> Como o .exe não tem assinatura digital de empresa certificadora, o Windows pode mostrar “O Windows protegeu o seu PC” na primeira abertura: clique em <b>Mais informações → Executar assim mesmo</b>.</span></li>
@@ -2234,8 +2383,8 @@ function renderWizard(){
  box.innerHTML=`
   <div class="wiz-head"><div class="wiz-logo"><img src="${brandLogoSrc()}" alt="Logo W3Labs Gaming"></div>
    <div style="flex:1;min-width:200px"><h2>Assistente de instalação</h2>
-   <div class="sub">W3Labs-EmulAI 4.0.0 · etapa ${s+1} de ${WIZ_STEPS.length} — ${WIZ_STEPS[s]}</div></div>
-   <span class="ver-pill">4.0.0</span></div>
+   <div class="sub">W3Labs-EmulAI 4.1.0 · etapa ${s+1} de ${WIZ_STEPS.length} — ${WIZ_STEPS[s]}</div></div>
+   <span class="ver-pill">4.1.0</span></div>
   <div class="wiz-progress" role="progressbar" aria-valuenow="${s+1}" aria-valuemin="1" aria-valuemax="${WIZ_STEPS.length}"><i style="width:${Math.round((s+1)/WIZ_STEPS.length*100)}%"></i></div>
   <div class="wiz-steps">${WIZ_STEPS.map((n,i)=>`<span class="${i===s?"on":i<s?"done":""}">${i<s?"✓ ":""}${n}</span>`).join("")}</div>
   <div class="wiz-body">${wizStepHtml()}</div>
@@ -2353,10 +2502,190 @@ function playIntro(force){
  if(!hold)introTimer=setTimeout(skipIntro,1700);
 }
 
+
+/* ===== PS5 (4.1.0): fundo dinâmico, heróis com tiles, relógio, navegação ===== */
+const PS5_PALETTES={
+ gaming:["#2a1454","#0d0524","#7c3aed"],nintendo:["#5c0a12","#1c0308","#e60012"],
+ playstation:["#062a5e","#020d24","#0070d1"],xbox:["#0b3d16","#03170a","#107c10"],
+ sega:["#0a2a6b","#030f2b","#175ddc"],gamesir:["#4a2403","#1c0d02","#f97316"],
+ atari:["#4a2a08","#1c0f02","#d97706"],varios:["#26324d","#0a0f1e","#57c8ff"]};
+function ps5SetBg(key){const p=PS5_PALETTES[key]||PS5_PALETTES.gaming;const r=document.documentElement.style;
+ r.setProperty("--bgA",p[0]);r.setProperty("--bgB",p[1]);r.setProperty("--bgC",p[2])}
+function ps5MakerKey(maker){return {Nintendo:"nintendo",Sony:"playstation",Microsoft:"xbox",Sega:"sega",Atari:"atari"}[maker]||"varios"}
+function ps5ConsoleBg(c){const m=makerForConsole(c);ps5SetBg(m?m.id:ps5MakerKey(c.maker))}
+let ps5Sel={biblioteca:null,consoles:"ps2",emuladores:"pcsx2",controles:null};
+function ps5Tile(id,sel,inner,name,bg){return `<button class="ps5-tile ${sel?"sel":""}" data-ps5tile="${esc(id)}" ${bg?`style="background:${bg}"`:""} aria-label="${esc(name)}" title="${esc(name)}">${inner}<span class="ps5-tile-name">${esc(name)}</span></button>`}
+function ps5HeroShell(tiles,selName,title,sub,actions,info,must){
+ return `<div class="ps5-hero"><div class="ps5-tiles" role="listbox" aria-label="Itens">${tiles}</div>
+ <div class="ps5-sel-name">${esc(selName)}</div>
+ <div class="ps5-hero-row"><div><h2 class="ps5-hero-title">${esc(title)}</h2>
+ <p class="ps5-hero-sub">${sub}</p><div class="ps5-actions">${actions}</div></div>${info||""}</div>
+ ${must||""}</div>`}
+function ps5MustSee(blocks){if(!blocks.length)return"";
+ return `<div class="ps5-must">Must see</div><div class="ps5-blocks">${blocks.join("")}</div>`}
+function ps5Block(title,sub,img,bg,attr){const p=PS5_PALETTES[bg]||PS5_PALETTES.gaming;
+ return `<button class="ps5-block" ${attr} style="background:linear-gradient(135deg,${p[2]},${p[0]} 70%)"><b>${esc(title)}</b><span>${esc(sub)}</span>${img?`<img src="${img}" alt="">`:""}</button>`}
+/* Biblioteca = Home PS5 */
+function ps5LibraryHero(){
+ const games=S.library;
+ if(games.length){
+  if(!games.some(g=>g.id===ps5Sel.biblioteca))ps5Sel.biblioteca=(games.find(g=>g.fav)||games[0]).id;
+  const g=games.find(x=>x.id===ps5Sel.biblioteca),c=consoleById(g.platform),bs=biosStatusFor(c.bios||c.id);
+  ps5ConsoleBg(c);
+  const tiles=games.slice(0,24).map(x=>{const cc=consoleById(x.platform);
+   return ps5Tile(x.id,x.id===g.id,`<span class="ps5-tile-art"><img src="${logoSrc(cc.id)}" alt=""></span>`,x.name.replace(/\.[^.]+$/,""))}).join("");
+  const must=[...games.filter(x=>x.fav).map(x=>[x,"★ Favorito"]),...games.filter(x=>x.lastPlayed&&!x.fav).map(x=>[x,"Recente"])]
+   .slice(0,6).map(([x,tag])=>{const cc=consoleById(x.platform);const m=makerForConsole(cc);
+    return ps5Block(x.name.replace(/\.[^.]+$/,""),tag+" · "+cc.name,logoSrc(cc.id),m?m.id:"gaming",`data-ps5must="${x.id}"`)});
+  return ps5HeroShell(tiles,g.name.replace(/\.[^.]+$/,""),g.name.replace(/\.[^.]+$/,""),
+   `${esc(c.name)} · ${esc(g.region)} · BIOS: ${esc(bs.label)} · tempo jogado ${fmtTime(g.playMin)}`,
+   `<button class="ps5-pill" id="ps5Play">${icon("play_arrow",30)} Jogar</button>
+    <button class="ps5-more" id="ps5More" aria-label="Mais opções do jogo">···</button>`,
+   `<div class="ps5-info"><div class="k">Biblioteca</div><div class="row2">
+     <div><div class="v">${games.length}</div><div class="k">jogos</div></div>
+     <div><div class="v">${games.filter(x=>x.fav).length}</div><div class="k">favoritos</div></div>
+     <div><div class="v">${[...new Set(games.map(x=>x.platform))].length}</div><div class="k">consoles</div></div></div></div>`,
+   ps5MustSee(must));
+ }
+ const list=CONSOLES;
+ if(!list.some(c=>c.id===ps5Sel.biblioteca))ps5Sel.biblioteca="ps2";
+ const c=consoleById(ps5Sel.biblioteca);ps5ConsoleBg(c);
+ const tiles=list.map(x=>ps5Tile(x.id,x.id===c.id,`<span class="ps5-tile-art"><img src="${logoSrc(x.id)}" alt=""></span>`,x.name)).join("");
+ const must=["ps2","ps3","xbox360","switch","megadrive","snes"].map(id=>{const x=consoleById(id);const m=makerForConsole(x);
+  return ps5Block(x.name,"Importe seus jogos · "+x.maker,logoSrc(x.id),m?m.id:"gaming",`data-ps5mustconsole="${x.id}"`)});
+ return ps5HeroShell(tiles,c.name,"Sua biblioteca, igual ao PS5",
+  `Importe os arquivos dos <b>seus próprios jogos</b> e eles viram tiles aqui — ${esc(c.name)} selecionado (${c.year}, core ${esc(S.cores[c.id]||c.cores[0])}). Sem ROM/BIOS embutidos (BYOB).`,
+  `<button class="ps5-pill" id="ps5Import">${icon("add",30)} Importar ROMs</button>
+   <button class="ps5-more" id="ps5More" aria-label="Ver consoles">···</button>`,
+  `<div class="ps5-info"><div class="k">W3Labs-EmulAI 4.1.0 · PS5</div><div class="row2">
+    <div><div class="v">24</div><div class="k">consoles</div></div>
+    <div><div class="v">17</div><div class="k">controles</div></div>
+    <div><div class="v">3</div><div class="k">emuladores</div></div></div></div>`,
+  ps5MustSee(must));
+}
+function ps5WireLibrary(){
+ $$("#view-biblioteca [data-ps5tile]").forEach(t=>t.onclick=()=>{ps5Sel.biblioteca=t.dataset.ps5tile;renderLibrary()});
+ $$("#view-biblioteca [data-ps5must]").forEach(b=>b.onclick=()=>{ps5Sel.biblioteca=b.dataset.ps5must;renderLibrary();window.scrollTo({top:0,behavior:"smooth"})});
+ $$("#view-biblioteca [data-ps5mustconsole]").forEach(b=>b.onclick=()=>{ps5Sel.biblioteca=b.dataset.ps5mustconsole;renderLibrary();window.scrollTo({top:0,behavior:"smooth"})});
+ const play=$("#ps5Play");if(play)play.onclick=()=>openArena(ps5Sel.biblioteca);
+ const imp=$("#ps5Import");if(imp)imp.onclick=()=>$("#btnImportRoms")&&$("#btnImportRoms").click();
+ const more=$("#ps5More");if(more)more.onclick=()=>{if(S.library.length)openGameDetail(ps5Sel.biblioteca);else go("consoles")};
+}
+/* Consoles */
+function ps5ConsolesHero(list){
+ const all=list.length?list:CONSOLES;
+ if(!all.some(c=>c.id===ps5Sel.consoles))ps5Sel.consoles=all[0].id;
+ const c=consoleById(ps5Sel.consoles);ps5ConsoleBg(c);
+ const bs=biosStatusFor(c.bios||c.id),core=S.cores[c.id]||c.cores[0];
+ const count=S.library.filter(g=>g.platform===c.id).length,emu=emuByConsole(c.id);
+ const tiles=all.map(x=>ps5Tile(x.id,x.id===c.id,`<span class="ps5-tile-art"><img src="${logoSrc(x.id)}" alt=""></span>`,x.name)).join("");
+ return ps5HeroShell(tiles,c.name,c.name,
+  `${esc(c.maker)} · ${c.year} · formatos ${esc(c.formats)} · core ${esc(core)} · BIOS: ${esc(bs.label)} · ${count} jogo(s) na biblioteca`,
+  `<button class="ps5-pill" id="ps5ConsoleGames">${icon("play_arrow",30)} Ver jogos</button>
+   ${emu?`<button class="ps5-pill" id="ps5ConsoleEmu">${EMU.installed[emu.id]?"Abrir "+esc(emu.name):"Baixar "+esc(emu.name)}</button>`:""}
+   <button class="ps5-more" id="ps5ConsoleMore" aria-label="Configurar controle">···</button>`,
+  `<div class="ps5-info"><div class="k">Controle indicado</div><div class="v" style="font-size:24px">${esc(CONTROLLERS.find(x=>x.id===c.controller).name)}</div>
+   <div class="k" style="margin-top:6px">Cores: ${esc(c.cores.join(" · "))}</div></div>`);
+}
+function ps5WireConsoles(){
+ $$("#view-consoles [data-ps5tile]").forEach(t=>t.onclick=()=>{ps5Sel.consoles=t.dataset.ps5tile;renderConsoles()});
+ const g=$("#ps5ConsoleGames");if(g)g.onclick=()=>{libFilter=ps5Sel.consoles;go("biblioteca")};
+ const e=$("#ps5ConsoleEmu");if(e)e.onclick=()=>{const emu=emuByConsole(ps5Sel.consoles);if(EMU.installed[emu.id])openEmulatorUI(emu.id);else installEmulatorUI(emu.id)};
+ const m=$("#ps5ConsoleMore");if(m)m.onclick=()=>{S.ctl.model=consoleById(ps5Sel.consoles).controller;saveAll();go("controles")};
+}
+/* Emuladores */
+function ps5EmulatorsHero(){
+ if(!EMU_CATALOG.some(e=>e.id===ps5Sel.emuladores))ps5Sel.emuladores="pcsx2";
+ const emu=EMU_CATALOG.find(e=>e.id===ps5Sel.emuladores);
+ const mk=MAKERS.find(x=>x.id===emu.maker);ps5SetBg(emu.maker);
+ const inst=EMU.installed[emu.id],latest=EMU.latest[emu.id];
+ const tiles=EMU_CATALOG.map(x=>ps5Tile(x.id,x.id===emu.id,`<span class="ps5-tile-art"><img src="${logoSrc(x.consoleId)}" alt=""></span>`,x.name)).join("");
+ return ps5HeroShell(tiles,emu.name,emu.name+" · "+emu.consoleName,
+  `Download automático da release oficial (github.com/${esc(emu.repo)}) com progresso e SHA-256. Só o emulador — nenhum BIOS/firmware/ROM (BYOB).`,
+  `${inst?`<button class="ps5-pill" id="ps5EmuMain">${icon("play_arrow",30)} Abrir ${esc(emu.name)}</button>`
+    :ELECTRON?`<button class="ps5-pill" id="ps5EmuMain">${icon("download",30)} Baixar automaticamente</button>`
+    :`<button class="ps5-pill" id="ps5EmuMain">${icon("download",30)} Baixar na página oficial</button>`}
+   <button class="ps5-more" id="ps5EmuMore" aria-label="Página oficial">···</button>`,
+  `<div class="ps5-info"><div class="k">${inst?"Instalado":"Última versão oficial"}</div>
+   <div class="v" style="font-size:24px">${esc(inst?inst.version:(latest?latest.version:"consultando…"))}</div>
+   <div class="k" style="margin-top:6px">${latest&&latest.size?fmtSize(latest.size)+" · ":""}${inst?"instalado em "+new Date(inst.installedAt).toLocaleDateString("pt-BR"):"não instalado"}</div></div>`);
+}
+function ps5WireEmulators(){
+ $$("#view-emuladores [data-ps5tile]").forEach(t=>t.onclick=()=>{ps5Sel.emuladores=t.dataset.ps5tile;renderEmulators()});
+ const main=$("#ps5EmuMain");if(main)main.onclick=()=>{const id=ps5Sel.emuladores;
+  if(EMU.installed[id])openEmulatorUI(id);else if(ELECTRON)installEmulatorUI(id);
+  else{const emu=EMU_CATALOG.find(e=>e.id===id);window.open(emu.officialPage,"_blank","noopener")}};
+ const more=$("#ps5EmuMore");if(more)more.onclick=()=>{const emu=EMU_CATALOG.find(e=>e.id===ps5Sel.emuladores);
+  if(ELECTRON)ELECTRON.openExternal(emu.officialPage);else window.open(emu.officialPage,"_blank","noopener")};
+}
+/* Controles */
+function ps5ControlsHero(){
+ const model=CONTROLLERS.find(c=>c.id===S.ctl.model)||CONTROLLERS[0];
+ ps5SetBg(model.maker==="gamesir"?"gamesir":model.maker);
+ const tiles=CONTROLLERS.map(c=>ps5Tile(c.id,c.id===model.id,
+  c.kind==="dinamico"?`<img src="${dynImgSrc(c.id)}" alt="">`:`<span class="ps5-tile-art">${ctlMakerChip(c.maker)}</span>`,c.name)).join("");
+ return ps5HeroShell(tiles,model.name,model.name,
+  `${esc(model.desc)} · ${model.kind==="dinamico"?"imagem sua como dinâmica (inclina, flutua, botões acendem)":"modelo 3D interativo (arraste gira, clique aperta)"} · perfil ${S.ctl.profile}`,
+  `<button class="ps5-pill" id="ps5CtlTest">${icon("sports_esports",30)} Testar agora</button>
+   <button class="ps5-more" id="ps5CtlMore" aria-label="Perfis e ajustes">···</button>`,
+  `<div class="ps5-info"><div class="k">Controles</div><div class="row2">
+    <div><div class="v">3</div><div class="k">dinâmicos</div></div>
+    <div><div class="v">14</div><div class="k">modelos 3D</div></div></div></div>`);
+}
+function ps5WireControls(){
+ $$("#view-controles [data-ps5tile]").forEach(t=>t.onclick=()=>{S.ctl.model=t.dataset.ps5tile;saveAll();renderControls();
+  log("INFO_CONTROLLER",`Controle selecionado: ${CONTROLLERS.find(c=>c.id===S.ctl.model).name}`)});
+ const test=$("#ps5CtlTest");if(test)test.onclick=()=>{const s=$("#ctlStage");if(s)s.scrollIntoView({behavior:"smooth",block:"center"})};
+ const more=$("#ps5CtlMore");if(more)more.onclick=()=>{const s=$("#profileSeg");if(s)s.scrollIntoView({behavior:"smooth",block:"center"})};
+}
+/* abas + relógio + busca/engrenagem/avatar */
+function ps5SyncTabs(){$$(".ps5-tab").forEach(b=>b.classList.toggle("active",b.dataset.view===currentView));
+ if(!["biblioteca","consoles","emuladores","controles"].includes(currentView))ps5SetBg("gaming")}
+function ps5ClockTick(){const el=$("#ps5Clock");if(!el)return;const d=new Date();
+ el.textContent=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function ps5InitTop(){
+ const tabs=$("#ps5Tabs");if(tabs&&!tabs.children.length){
+  tabs.innerHTML=VIEWS.map(([v,l])=>`<button class="ps5-tab" data-view="${v}">${l}</button>`).join("");
+  $$(".ps5-tab").forEach(b=>b.onclick=()=>go(b.dataset.view));}
+ const s=$("#ps5Search");if(s)s.onclick=()=>{if(currentView==="consoles"){const i=$("#consoleSearch");if(i){i.focus();return}}
+  go("biblioteca");setTimeout(()=>{const i=$("#libSearch");if(i)i.focus()},80)};
+ const g=$("#ps5Gear");if(g)g.onclick=()=>go("config");
+ const a=$("#ps5Avatar");if(a)a.onclick=()=>go("config");
+ ps5ClockTick();setInterval(ps5ClockTick,1000);ps5SyncTabs();
+}
+/* setas do teclado + D-pad do controle entre tiles (estilo PS5) */
+function ps5MoveTile(dir){
+ const view=$("#view-"+currentView);if(!view||!view.classList.contains("active"))return false;
+ const tiles=[...view.querySelectorAll("[data-ps5tile]")];if(!tiles.length)return false;
+ const cur=tiles.findIndex(t=>t.classList.contains("sel"));
+ const next=tiles[Math.min(tiles.length-1,Math.max(0,(cur<0?0:cur)+dir))];
+ if(next&&next!==tiles[cur]){next.click();next.focus({preventScroll:true});
+  next.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});return true}
+ return false;
+}
+addEventListener("keydown",e=>{
+ if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+ const tag=(document.activeElement&&document.activeElement.tagName)||"";
+ if(["INPUT","TEXTAREA","SELECT"].includes(tag))return;
+ if($("#modalBack").classList.contains("open")||$("#wizardBack").classList.contains("open"))return;
+ if(ps5MoveTile(e.key==="ArrowRight"?1:-1))e.preventDefault();
+});
+let ps5PadPrev={l:false,r:false};
+setInterval(()=>{try{
+ const pad=navigator.getGamepads?[...navigator.getGamepads()].find(p=>p&&p.connected):null;if(!pad)return;
+ if($("#modalBack").classList.contains("open")||$("#wizardBack").classList.contains("open"))return;
+ const l=!!(pad.buttons[14]&&pad.buttons[14].pressed)||pad.axes[0]<-0.6;
+ const r=!!(pad.buttons[15]&&pad.buttons[15].pressed)||pad.axes[0]>0.6;
+ if(l&&!ps5PadPrev.l)ps5MoveTile(-1);
+ if(r&&!ps5PadPrev.r)ps5MoveTile(1);
+ ps5PadPrev={l,r};
+}catch(e){}},140);
+
 /* ============ INICIALIZAÇÃO ============ */
 $("#railBtns").innerHTML=VIEWS.map(([v,l,ic])=>`<button class="rail-btn" data-view="${v}" title="${l}">${icon(ic)}<span>${l}</span></button>`).join("");
 $$(".rail-btn").forEach(b=>b.onclick=()=>go(b.dataset.view));
 $("#themeBtn").onclick=()=>setTheme(S.theme==="dark"?"light":"dark");
+$("#ps5Search").innerHTML=icon("search",30);$("#ps5Gear").innerHTML=icon("settings",30);ps5InitTop();
 $("#iaBtn").onclick=()=>$("#iaPanel").classList.contains("open")?$("#iaPanel").classList.remove("open"):openIA();
 $("#iaClose").innerHTML=icon("close");$("#iaClose").onclick=()=>$("#iaPanel").classList.remove("open");
 $("#iaChips").innerHTML=["Diagnóstico","Otimiza","Perfil corrida","Luz arco-íris","Organiza minha biblioteca","Ajuda"]
@@ -2369,7 +2698,7 @@ $("#iaStop").onclick=async()=>{if(ELECTRON&&ELECTRON.ai&&IA_REQ)await ELECTRON.a
 document.documentElement.dataset.theme=S.theme;
 $("#themeBtn").innerHTML=icon(S.theme==="dark"?"light_mode":"dark_mode");
 updateBiosPill();updatePadStatus();idbMirror();
-if(ELECTRON){const ep=$("#electronPill");if(ep){ep.hidden=false;ep.textContent="Electron "+(ELECTRON.versions&&ELECTRON.versions.app||"4.0.0")}
+if(ELECTRON){const ep=$("#electronPill");if(ep){ep.hidden=false;ep.textContent="Electron "+(ELECTRON.versions&&ELECTRON.versions.app||"4.1.0")}
  if(ELECTRON.onMenuAction)ELECTRON.onMenuAction(async action=>{
   if(action==="importar-bios"){await electronImportBios();go("bios");toast("BIOS processada localmente (hash no Electron)")}
   else if(action==="importar-roms"){await electronImportRoms();go("biblioteca")}
@@ -2383,7 +2712,7 @@ go(VIEWS.some(v=>v[0]===startView)?startView:"biblioteca");
 /* Primeira abertura: assistente só para quem não instalou e não tem dados.
    Usuário atual (biblioteca/BIOS/perfis salvos) nunca é bloqueado. */
 if(!wizInstalled()){
- if(hasExistingData()){store.set("installed3",{at:new Date().toISOString(),version:"4.0.0",existingUser:true});
+ if(hasExistingData()){store.set("installed3",{at:new Date().toISOString(),version:"4.1.0",existingUser:true});
   log("INFO_WIZARD_SKIPPED","Usuário com dados existentes: assistente não exibido (reabrir em Ajustes)");}
  else openWizard(false);
 }
@@ -2397,8 +2726,8 @@ if(ELECTRON&&ELECTRON.emulators&&ELECTRON.emulators.onProgress){
 refreshEmulators(false);
 iaStatusRefresh();
 playIntro(false);
-log("INFO_APP_START","W3Labs-EmulAI 4.0.0 W3Labs Gaming Electron 3D (só PC) iniciado (BYOB; emuladores oficiais sob demanda)"+(ELECTRON?" via Electron":" via navegador"));
-window.__emulai={S,go,dynControllers,showcaseShow,get showcaseIdx(){return showcaseIdx},importRomFiles,importBiosFiles,classifyBios,md5,iaCommand,openArena,openIA,renderControls,setPressed,setTrigger,BIOS_MANIFEST,CONSOLES,CONTROLLERS,MAKERS,openWizard,finishWizard,hasExistingData,wizInstalled,ELECTRON,playIntro,skipIntro,renderEmulators,refreshEmulators,installEmulatorUI,EMU,EMU_CATALOG,iaHandle,iaStatusRefresh,mdLite,get IA_HISTORY(){return IA_HISTORY},get IA_STATUS(){return IA_STATUS},get ctl3d(){return ctl3d},get wiz3d(){return wiz3d},get wiz(){return wiz}};
+log("INFO_APP_START","W3Labs-EmulAI 4.1.0 W3Labs Gaming Electron 3D (só PC) iniciado (BYOB; emuladores oficiais sob demanda)"+(ELECTRON?" via Electron":" via navegador"));
+window.__emulai={S,go,ps5Sel,ps5MoveTile,ps5SetBg,dynControllers,showcaseShow,get showcaseIdx(){return showcaseIdx},importRomFiles,importBiosFiles,classifyBios,md5,iaCommand,openArena,openIA,renderControls,setPressed,setTrigger,BIOS_MANIFEST,CONSOLES,CONTROLLERS,MAKERS,openWizard,finishWizard,hasExistingData,wizInstalled,ELECTRON,playIntro,skipIntro,renderEmulators,refreshEmulators,installEmulatorUI,EMU,EMU_CATALOG,iaHandle,iaStatusRefresh,mdLite,get IA_HISTORY(){return IA_HISTORY},get IA_STATUS(){return IA_STATUS},get ctl3d(){return ctl3d},get wiz3d(){return wiz3d},get wiz(){return wiz}};
 </script>
 </body>
 </html>

@@ -4,6 +4,43 @@ Todas as versões do hub de emulação da **W3 Labs**. Política permanente em
 todas elas: **BYOB** — nenhuma BIOS, firmware ou ROM proprietária é embutida
 ou linkada; o usuário importa os próprios arquivos e a validação é por hash.
 
+## 4.1.0 "PS5" — 2026-12-28
+
+- **Interface inteira igual à do PS5**, de acordo com o CSS anexado pelo W3
+  (export Figma 1920×1075 — Discover splash, Moving Out, Home Page, Apex
+  Page, Rocket League Page), com os valores reais do arquivo adaptados de
+  forma fluida para PC (1024×640 → ultrawide, sem layout celular):
+  fundo tela cheia dinâmico + overlay `linear-gradient(66–68deg,
+  rgba(0,0,0,.45–.49) → transparente)` (páginas de jogo `rgba(0,0,0,.25)`);
+  abas superiores grandes (36px semibold `#FBFBFB` / light `#BFBFBF`,
+  letter-spacing .005em) com busca, engrenagem, avatar circular 53px com
+  ponto verde `#1AFF84` e relógio light 36px **real ao vivo**; tiles
+  quadrados 106×106 (gap 10, radius 16, `#000016` opacity .7) com o
+  selecionado crescendo para ~181×179 (radius 32); título light 72px
+  (letter-spacing -.045em) + subtítulo; botões pílula altura 78 radius 61
+  (`rgba(104,104,104,.5)` / `rgba(0,0,0,.14)`, texto semibold) + botão
+  circular `···` 84×78; blocos inferiores Must see 257×128 com
+  `drop-shadow(0 4px 10px rgba(0,0,0,.25))`; cards de info
+  `rgba(0,0,0,.75/.43)`.
+- **Por tela:** Biblioteca = Home PS5 (fundo muda com o jogo/console
+  selecionado — degradês próprios com logo do fabricante, sem imagem com
+  copyright —, pílula Jogar + `···`, Must see favoritos/recentes);
+  Consoles com tiles dos 24 sistemas; Emuladores com tiles
+  PCSX2/RPCS3/Xenia + card de versão/tamanho/status; Controles com tiles
+  dos 17 controles e palco 3D/dinâmico sobre o fundo PS5; BIOS, Saves,
+  Ajustes e wizard em painéis `rgba(0,0,0,.43–.75)` de radius grande.
+  Navegação entre tiles por setas do teclado e D-pad/analógico do
+  controle (Gamepad API), foco branco visível.
+- **Fonte Open Sans** oficial embutida (SIL OFL, pesos 300/400/600/700,
+  subset pt-BR woff2, offline, base64 no standalone e em `assets-base64/`)
+  em todos os elementos — troca declarada: o CSS do W3 manda Open Sans;
+  até a 4.0.0 era a aproximação Nokia Pure Headline (Fira Sans). Logo
+  W3Labs Gaming (tile/avatar/splash limpa) e IA no canto inferior direito
+  mantidas. Escuro é o padrão PS5; o tema claro é variação clara do mesmo
+  layout. Nenhuma função removida: Biblioteca, Emuladores (downloads
+  oficiais PCSX2/RPCS3/Xenia), Consoles, BIOS BYOB, Controles 3D +
+  dinâmicos, Saves, Ajustes, wizard e IA UnoRouter seguem reais.
+
 ## 4.0.0 "W3Labs Gaming · Electron 3D" — 2026-12-28
 
 - **EmulAI online via UnoRouter (modelo `free-auto`):** comandos continuam

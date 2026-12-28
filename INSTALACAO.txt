@@ -1,7 +1,7 @@
-W3Labs-EmulAI 4.0.0 "Electron 3D" — Instalação passo a passo
+W3Labs-EmulAI 4.1.0 "Electron 3D" — Instalação passo a passo
 
 Guia completo de instalação no Windows 10/11 (64 bits), em português.
-A partir da 4.0.0 o programa é um app Electron (substitui o app mobile
+A partir da 4.1.0 o programa é um app Electron (substitui o app mobile
 React Native e o .exe via WebView2 das versões anteriores): instalador
 NSIS ou versão portable, com controles 3D e pastas de dados reais.
 Não precisa ser administrador, não precisa compilar nada e o instalador
@@ -18,9 +18,9 @@ não baixa nada da internet e não apaga seus dados.
 Passo 1 — Escolha qual arquivo baixar
 
   Arquivo | Para quem | O que tem dentro
-  W3Labs-EmulAI-4.0.0-Setup-x64.exe | Quase todo mundo (recomendado) | Instalador Electron (NSIS): instala o programa, cria atalhos na Área de Trabalho e no Menu Iniciar, sem administrador.
-  W3Labs-EmulAI-4.0.0-Portable-x64.exe | Quem só quer abrir rápido, sem instalar | Versão portable do app Electron: roda direto, sem instalar e sem criar atalhos.
-  W3Labs-EmulAI-4.0.0-Completo.zip | Quem quer tudo num pacote só | Instalador + portable, este guia, o guia do usuário, exemplos (cheats, shaders, perfis), scripts e o banco SQLite inicial vazio.
+  W3Labs-EmulAI-4.1.0-Setup-x64.exe | Quase todo mundo (recomendado) | Instalador Electron (NSIS): instala o programa, cria atalhos na Área de Trabalho e no Menu Iniciar, sem administrador.
+  W3Labs-EmulAI-4.1.0-Portable-x64.exe | Quem só quer abrir rápido, sem instalar | Versão portable do app Electron: roda direto, sem instalar e sem criar atalhos.
+  W3Labs-EmulAI-4.1.0-Completo.zip | Quem quer tudo num pacote só | Instalador + portable, este guia, o guia do usuário, exemplos (cheats, shaders, perfis), scripts e o banco SQLite inicial vazio.
   W3Labs-EmulAI.html (solto) | Quem quer testar no navegador, ou não usa Windows | A interface completa em um único HTML, offline, sem CDN. Abra com dois cliques em qualquer navegador moderno. Sem os diálogos/pastas nativos do Electron.
   Código-fonte do projeto (zip do repositório) | Desenvolvedores | Monorepo completo: interface web, app Electron (apps/electron/), core C++20, backend Python/FastAPI, CLI, schemas, docs e exemplos.
 
@@ -39,7 +39,7 @@ Passo 3 — Instale (ou rode direto, você escolhe)
 
 Opção A — Com o instalador Electron (NSIS, recomendado)
 
-1. Dê dois cliques em W3Labs-EmulAI-4.0.0-Setup-x64.exe.
+1. Dê dois cliques em W3Labs-EmulAI-4.1.0-Setup-x64.exe.
 2. Se o SmartScreen avisar, clique em Mais informações → Executar assim
    mesmo (veja o Passo 4).
 3. Escolha a pasta de instalação (o padrão serve para quase todo mundo)
@@ -56,7 +56,7 @@ BIOS, ROMs, saves e configurações.
 
 Opção B — Sem instalar (portable)
 
-Dê dois cliques direto no W3Labs-EmulAI-4.0.0-Portable-x64.exe. Ele
+Dê dois cliques direto no W3Labs-EmulAI-4.1.0-Portable-x64.exe. Ele
 roda sem instalar e sem criar atalhos; as pastas de dados são criadas no
 mesmo lugar da Opção A (%APPDATA%\W3Labs-EmulAI\data\), então biblioteca,
 registro de BIOS (só hashes/metadados), perfis e configurações persistem
@@ -70,7 +70,7 @@ outro PC com Windows 10/11 (os dados ficam no PC onde ele rodar).
   Passo 5 (ou importe de novo pela interface — os hashes são recalculados
   na hora).
 
-Passo 4 — Aviso do SmartScreen (sem WebView2 na 4.0.0)
+Passo 4 — Aviso do SmartScreen (sem WebView2 na 4.1.0)
 
 SmartScreen ("O Windows protegeu o seu PC"): como o instalador/portable
 não tem assinatura digital de uma certificadora comercial, o Windows pode
@@ -79,7 +79,7 @@ página oficial do projeto, clique em Mais informações e depois em
 Executar assim mesmo. Nas próximas aberturas o aviso não volta.
 
 Sem requisito extra: o Electron embute o próprio Chromium, então a
-4.0.0 não precisa do Microsoft Edge WebView2 Runtime (exigido até a
+4.1.0 não precisa do Microsoft Edge WebView2 Runtime (exigido até a
 3.0.0) nem de navegador instalado.
 
 Passo 5 — Conheça as pastas criadas
@@ -304,6 +304,6 @@ Precisa de internet?
 
 ---
 
-W3 Labs · W3Labs-EmulAI 4.0.0 "Electron 3D" · Windows 64 bits ·
+W3 Labs · W3Labs-EmulAI 4.1.0 "Electron 3D" · Windows 64 bits ·
 Guia do usuário: docs/GUIA-DO-USUARIO.md ·
 Histórico de versões: docs/CHANGELOG.md

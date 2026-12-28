@@ -77,7 +77,7 @@
   "dependencies": {
     "7zip-bin": "^5.2.0"
   },
-  "description": "W3Labs-EmulAI 4.0.0 \"W3Labs Gaming · Electron 3D\" — app desktop só para PC: controles dinâmicos + 3D, download automático de PCSX2/RPCS3/Xenia das fontes oficiais, BIOS BYOB.",
+  "description": "W3Labs-EmulAI 4.1.0 \"PS5\" — app desktop só para PC com interface igual ao PS5 (CSS do W3): tiles, controles dinâmicos + 3D, download automático de PCSX2/RPCS3/Xenia das fontes oficiais, BIOS BYOB.",
   "devDependencies": {
     "electron": "^31.7.0",
     "electron-builder": "^24.13.3"
@@ -98,5 +98,5 @@
     "pack": "electron-builder --dir --publish never",
     "start": "electron ."
   },
-  "version": "4.0.0"
+  "version": "4.1.0"
 }

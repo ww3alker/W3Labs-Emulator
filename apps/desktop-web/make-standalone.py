@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera ~/workspace/your_files/W3Labs-EmulAI.html standalone 4.0.0 (tudo inline, sem CDN).
+"""Gera ~/workspace/your_files/W3Labs-EmulAI.html standalone 4.1.0 (tudo inline, sem CDN).
 
 - Os 14 controles 3D (js/controllers3d.js + vendor/three.min.js Three.js r149 MIT)
   são embutidos inline neste standalone.
@@ -10,9 +10,10 @@
   assistente de instalação (wizard) já está no index.html.
 - Logo W3Labs Gaming (imagem exata do W3, assets/logos/w3labs-gaming.webp),
   favicon, os 3 controles dinâmicos (assets/controllers/dinamicos/*.webp,
-  imagens do W3 recortadas do fundo) e a fonte "Nokia Pure Headline"
-  (aproximação livre embutida Fira Sans OFL, assets/fonts/*.woff2 — a oficial
-  é proprietária da Nokia) vão embutidos como data URI, offline.
+  imagens do W3 recortadas do fundo) e a fonte Open Sans oficial OFL
+  (assets/fonts/open-sans-*.woff2, pesos 300/400/600/700 — spec do CSS
+  PS5 do W3; até a 4.0.0 era a aproximação Nokia Pure Headline) vão
+  embutidos como data URI, offline.
 - Nenhuma BIOS/ROM/firmware é embutida: BYOB, só manifesto de hashes.
 """
 import base64
@@ -33,7 +34,7 @@ OUT = pathlib.Path(
 )
 MAKERS = ["xbox", "playstation", "nintendo", "sega"]
 DYNAMICS = ["dinamico-xbox-preto", "dinamico-dualsense", "dinamico-gamesir-laranja"]
-FONT_WEIGHTS = [400, 600, 700, 800]
+FONT_WEIGHTS = [300, 400, 600, 700]
 
 
 def main() -> int:
@@ -95,11 +96,11 @@ def main() -> int:
     html = html.replace('href="assets/logos/favicon.png"',
                         'href="' + data_uri(HERE / "assets" / "logos" / "favicon.png", "image/png") + '"')
     for w in FONT_WEIGHTS:
-        rel = f"assets/fonts/nokia-pure-headline-aprox-{w}.woff2"
+        rel = f"assets/fonts/open-sans-{w}.woff2"
         if f"url({rel})" not in html:
             print(f"ERRO: @font-face {rel} não encontrado", file=sys.stderr); return 1
         html = html.replace(f"url({rel})", "url(" + data_uri(HERE / rel, "font/woff2") + ")")
-    if "4.0.0" not in html or "Assistente de instalação" not in html or "W3Controllers3D" not in html or "W3LABS GAMING" not in html or "Nokia Pure Headline" not in html or "dinamico-xbox-preto" not in html:
+    if "4.1.0" not in html or "Assistente de instalação" not in html or "W3Controllers3D" not in html or "W3LABS GAMING" not in html or "Open Sans" not in html or "dinamico-xbox-preto" not in html:
         print("ERRO: standalone sem versão 3.0.0/assistente de instalação", file=sys.stderr)
         return 1
 
@@ -118,7 +119,7 @@ def main() -> int:
     OUT.write_text(html, encoding="utf-8")
     print(f"OK: {OUT} ({OUT.stat().st_size} bytes, {len(logos)} badges + "
           f"{len(maker_logos)} logos de fabricante + logo Gaming + {len(dyn)} dinâmicos + "
-          f"fonte Nokia Pure Headline (aprox. OFL) inline, wizard 4.0.0, Three.js+controles 3D inline, sem CDN)")
+          f"fonte Open Sans OFL inline, wizard 4.1.0, Three.js+controles 3D inline, sem CDN)")
     return 0
 
 
